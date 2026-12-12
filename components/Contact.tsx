@@ -12,19 +12,12 @@ import {
   LinkedinIcon,
   XComIcon,
 } from "@pikaicons/core-free"
-import { Archivo } from "next/font/google"
 import { Focusable } from "react-aria-components"
-import { RoughAnnotate } from "./ui/RoughAnnotate"
 import { Input } from "./base/input/input"
 import { Textarea } from "./base/textarea/textarea"
 import { Button } from "./base/buttons/button"
 import { Tooltip, TooltipTrigger } from "./base/tooltip/tooltip"
 import { toast } from "./base/toast/toast"
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['800', '900']
-})
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -93,24 +86,10 @@ export default function Contact() {
           {/* Left Side */}
           <div className="lg:col-span-6 flex flex-col justify-start py-2">
             <div>
-              {/* Contact Icon */}
-              <div className="relative w-11 h-11 mb-6">
-                <div className="relative w-full h-full bg-[#151517] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl flex items-center justify-center">
-                  <PikaIcon icon={EnvelopeIcon} size={20} className="text-[#C8102E]" />
-                </div>
-              </div>
-
-              <h2 className={`text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5rem] font-medium text-white leading-[1.05] tracking-tighter mb-6 ${archivo.className}`}>
-                Let&apos;s build something<br />
-                <RoughAnnotate
-                  type="underline"
-                  color="#C8102E"
-                  strokeWidth={3.5}
-                  padding={3}
-                  delay={250}
-                >
-                  <span className="italic font-serif font-normal text-[#C8102E]">extraordinary.</span>
-                </RoughAnnotate>
+              <h2 className="font-bebas uppercase text-white tracking-[0.015em] leading-[0.88] text-[3.5rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.25rem] mb-6 max-w-[500px]">
+                <span className="block">LET&apos;S START</span>
+                <span className="block pl-[24%] sm:pl-[28%] md:pl-[32%]">CREATING</span>
+                <span className="block">TOGETHER</span>
               </h2>
               <p className="text-neutral-300 text-base md:text-lg max-w-md font-normal leading-relaxed mb-8">
                 Have a project in mind or want to collaborate? Fill out the form, and I&apos;ll get back to you soon.

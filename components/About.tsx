@@ -59,7 +59,7 @@ export default function About() {
                 I enjoy bringing together design, frontend engineering, and AI to create products that are both intuitive and impactful.
               </p>
               <p className="text-black text-base md:text-lg leading-relaxed">
-                Alongside my work, I&apos;m actively exploring <TapeHighlight delay={400}>Agentic AI</TapeHighlight>, learning how <TapeHighlight delay={850}>autonomous AI</TapeHighlight> systems can reason, use tools, and create smarter product experiences.
+                Alongside my work, I&apos;m actively exploring Agentic AI, learning how autonomous AI systems can reason, use tools, and create smarter product experiences.
               </p>
 
               <Link

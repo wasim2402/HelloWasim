@@ -50,6 +50,8 @@ module.exports = {
         mono: ["var(--font-geist-mono)", "monospace"],
         playfair: ["var(--font-playfair)", "serif"],
         instrument: ["var(--font-instrument)", "serif"],
+        bebas: ['"Bebas Neue"', "sans-serif"],
+        manrope: ['"Manrope"', "sans-serif"],
       },
       screens: {
         xs: "475px",

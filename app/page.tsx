@@ -6,7 +6,6 @@ import Hero from "@/components/Hero"
 import About from "@/components/About"
 import WhatIDo from "@/components/WhatIDo"
 import Skills from "@/components/Skills"
-import InteractiveFallingTypography from "@/components/InteractiveFallingTypography"
 import Projects from "@/components/Projects"
 import GitHubContributions from "@/components/GitHubContributions"
 import Testimonials from "@/components/Testimonials"
@@ -35,15 +34,14 @@ export default function Home() {
         <div className="min-h-screen transition-all duration-500 relative z-10">
 
           <Navbar />
-          <ScrollProfileCard />
+          <ScrollProfileCard ready={!loading} />
 
           <main>
-            <Hero />
+            <Hero ready={!loading} />
             <About />
             <Experience />
             <WhatIDo />
             <Skills />
-            <InteractiveFallingTypography />
             <GitHubContributions />
             <Projects />
             <Testimonials />

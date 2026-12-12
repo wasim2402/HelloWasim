@@ -98,6 +98,45 @@
       0 1px 2px rgba(0, 0, 0, 0.3);
   }
 
+  .btn-tactile-blue {
+    background:
+      radial-gradient(ellipse 68% 90% at 50% 0%, rgba(45, 98, 224, 0.96) 0%, rgba(30, 62, 138, 0.72) 42%, rgba(22, 26, 36, 0.92) 76%, #141416 100%),
+      linear-gradient(180deg, #212c46 0%, #16171a 60%, #0f1012 100%);
+    border: 1.5px solid #050505;
+    box-shadow:
+      inset 0 1.5px 0 rgba(164, 198, 255, 0.42),
+      inset 0 3px 8px rgba(84, 136, 255, 0.2),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.72),
+      0 4px 12px rgba(0, 0, 0, 0.38),
+      0 1px 2px rgba(0, 0, 0, 0.5);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-tactile-blue:hover:not(:disabled) {
+    background:
+      radial-gradient(ellipse 72% 95% at 50% 0%, rgba(58, 114, 240, 1) 0%, rgba(36, 74, 162, 0.8) 45%, rgba(24, 30, 42, 0.94) 78%, #16171a 100%),
+      linear-gradient(180deg, #273452 0%, #191b1f 60%, #111215 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(186, 214, 255, 0.52),
+      inset 0 3px 10px rgba(96, 148, 255, 0.28),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.72),
+      0 6px 16px rgba(0, 0, 0, 0.45),
+      0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-tactile-blue:active:not(:disabled) {
+    background:
+      radial-gradient(ellipse 65% 85% at 50% 0%, rgba(36, 80, 186, 0.9) 0%, rgba(22, 46, 104, 0.7) 42%, #131417 80%),
+      linear-gradient(180deg, #181f30 0%, #111214 100%);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(140, 180, 255, 0.25),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
   /* Navbar links */
   .navbar-link {
     @apply relative text-white font-medium transition-colors duration-200;
@@ -260,4 +299,27 @@ textarea:focus-visible {
 
 .smooth-hover:hover {
   transform: translateY(-2px);
+}
+
+/* Force light-canvas tokens for Hero transitions-ui-generation overlays */
+body .t-gen {
+  --gen-line: #8f8f8f;
+  --gen-strong: #444444;
+  --gen-ink: rgba(13, 13, 13, 0.32);
+  --gen-surface: #f7f7f7;
+  --gen-text: #111111;
+  --gen-muted: #666666;
+}
+
+body .t-tig {
+  --tig-line: #8f8f8f;
+  --tig-strong: #444444;
+  --tig-ink: rgba(13, 13, 13, 0.48);
+  --tig-surface: #f7f7f7;
+  --tig-text: #111111;
+  --tig-muted: #666666;
+}
+
+[data-portrait-card] .t-tig-canvas {
+  filter: grayscale(1) contrast(1.1);
 }

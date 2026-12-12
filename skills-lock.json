@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "transitions-ui-generation": {
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "skillPath": "skills/transitions-ui-generation/SKILL.md",
+      "computedHash": "3b739b4a329269464dfbec8ecc78b3c319a914e547677ca4a200d2bfd4df8721"
+    }
+  }
+}

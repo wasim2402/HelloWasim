@@ -4,11 +4,18 @@ import { useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Image from "next/image"
+import { generate, type UIGenerationRun } from "@/lib/transitions/ui-generation.js"
 
-export default function ScrollProfileCard() {
+interface ScrollProfileCardProps {
+  ready?: boolean
+}
+
+export default function ScrollProfileCard({ ready = true }: ScrollProfileCardProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
+  const frontFaceRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
+  const hasPlayedRevealRef = useRef(false)
 
   useEffect(() => {
     setMounted(true)
@@ -28,7 +35,6 @@ export default function ScrollProfileCard() {
     let activeTimeline: gsap.core.Timeline | null = null
 
     const updateAnimation = () => {
-      // Clear previous scroll trigger for profile card
       if (activeTimeline) {
         activeTimeline.scrollTrigger?.kill()
         activeTimeline.kill()
@@ -48,7 +54,6 @@ export default function ScrollProfileCard() {
       const endWidth = aboutRect.width
       const endHeight = aboutRect.height
 
-      // Reset any transforms before setting new ones
       gsap.set(card, { clearProps: "all" })
       gsap.set(inner, { clearProps: "all" })
 
@@ -63,47 +68,56 @@ export default function ScrollProfileCard() {
         zIndex: 50,
       })
 
-      // Set initial border radius on the faces
       gsap.set(".profile-face", {
         borderRadius: "16px",
       })
 
-      // The 3D rotation happens on the inner element
       gsap.set(inner, {
         rotationY: 0,
-        transformStyle: "preserve-3d"
+        transformStyle: "preserve-3d",
       })
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: "#about",
-          start: "top 90%", // Start animating when About is 10% into view from bottom
-          end: "center center", // Finish when About center hits viewport center
+          start: "top 90%",
+          end: "center center",
           scrub: 1,
-        }
+        },
       })
       activeTimeline = tl
 
-      tl.to(card, {
-        x: endX,
-        y: endY,
-        width: endWidth,
-        height: endHeight,
-        ease: "power2.inOut"
-      }, 0)
+      tl.to(
+        card,
+        {
+          x: endX,
+          y: endY,
+          width: endWidth,
+          height: endHeight,
+          ease: "power2.inOut",
+        },
+        0
+      )
 
-      tl.to(".profile-face", {
-        borderRadius: "32px", // Matches About placeholder rounded-[2rem]
-        ease: "power2.inOut"
-      }, 0)
+      tl.to(
+        ".profile-face",
+        {
+          borderRadius: "32px",
+          ease: "power2.inOut",
+        },
+        0
+      )
 
-      tl.to(inner, {
-        rotationY: 180,
-        ease: "power2.inOut"
-      }, 0)
+      tl.to(
+        inner,
+        {
+          rotationY: 180,
+          ease: "power2.inOut",
+        },
+        0
+      )
     }
 
-    // Wait a frame for React & fonts to settle before measuring placeholders
     const timeout = setTimeout(updateAnimation, 200)
     const settledTimeout = setTimeout(() => {
       updateAnimation()
@@ -124,28 +138,74 @@ export default function ScrollProfileCard() {
     }
   }, [mounted])
 
+  // Trigger transitions-ui-generation image reveal on Hero portrait when Hero is ready
+  useEffect(() => {
+    if (!mounted || !ready || hasPlayedRevealRef.current) return
+    const frontEl = frontFaceRef.current
+    const cardEl = containerRef.current
+    if (!frontEl || !cardEl) return
+
+    let cancelled = false
+    let run: UIGenerationRun | null = null
+
+    const startPortraitReveal = async () => {
+      const imgEl = frontEl.querySelector("img")
+      if (imgEl && !imgEl.complete) {
+        await imgEl.decode().catch(() => {})
+      }
+      // Give GSAP a tick to finish positioning cardEl on initial hero load
+      await new Promise((r) => setTimeout(r, 80))
+      if (cancelled || !frontFaceRef.current) return
+      if (window.scrollY > window.innerHeight * 0.6) {
+        frontFaceRef.current.style.opacity = ""
+        hasPlayedRevealRef.current = true
+        return
+      }
+
+      hasPlayedRevealRef.current = true
+      frontFaceRef.current.style.opacity = ""
+      run = generate(frontFaceRef.current, {
+        variant: "image",
+        mode: "skeleton",
+        delay: 200,
+        duration: 2400,
+        parent: cardEl,
+      })
+    }
+
+    void startPortraitReveal()
+
+    return () => {
+      cancelled = true
+      run?.cancel()
+    }
+  }, [mounted, ready])
+
   if (!mounted) return null
 
   return (
     <div
       ref={containerRef}
+      data-portrait-card
       className="pointer-events-none"
       style={{ perspective: "800px" }}
     >
-      <div
-        ref={innerRef}
-        className="w-full h-full relative"
-      >
+      <div ref={innerRef} className="w-full h-full relative">
         {/* Front Face (Hero Profile) */}
         <div
+          ref={frontFaceRef}
           className="profile-face absolute inset-0 w-full h-full shadow-2xl overflow-hidden rounded-2xl"
-          style={{ backfaceVisibility: "hidden" }}
+          style={{
+            backfaceVisibility: "hidden",
+            opacity: ready ? undefined : 0,
+          }}
         >
           <Image
             src="/profile.jpg"
             alt="Profile Front"
             fill
-            className="object-cover grayscale contrast-125 brightness-90"
+            sizes="(max-width: 768px) 240px, 320px"
+            className="object-cover grayscale contrast-125 brightness-90 rounded-2xl"
             priority
           />
         </div>
@@ -159,6 +219,7 @@ export default function ScrollProfileCard() {
             src="/profile2.jpg"
             alt="Profile Back"
             fill
+            sizes="(max-width: 768px) 280px, 320px"
             className="object-cover object-top"
             priority
           />
@@ -167,4 +228,3 @@ export default function ScrollProfileCard() {
     </div>
   )
 }
-

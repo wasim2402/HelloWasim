@@ -16,6 +16,18 @@ export default function Footer() {
 
   return (
     <footer className="pt-12 border-t border-white/10 relative overflow-hidden flex flex-col bg-[#050505]">
+      {/* Atmospheric Bottom-Left Corner Shade */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background: [
+            "radial-gradient(ellipse 46% 62% at 2% 100%, rgba(164, 208, 204, 0.68) 0%, rgba(44, 138, 142, 0.46) 28%, rgba(10, 62, 68, 0.28) 54%, rgba(5, 5, 5, 0) 78%)",
+            "radial-gradient(ellipse 68% 82% at 0% 100%, rgba(15, 96, 102, 0.52) 0%, rgba(6, 38, 44, 0.34) 42%, rgba(5, 5, 5, 0) 76%)",
+          ].join(", "),
+        }}
+      />
+
       {/* Square Dots Background */}
       <div 
         className="absolute inset-0 pointer-events-none z-0"

@@ -288,7 +288,7 @@ export default function GitHubContributions() {
               </span>
             </div>
             <h2
-              className="text-[2.1rem] sm:text-5xl md:text-7xl lg:text-[76px] font-extrabold tracking-tighter uppercase leading-[0.95] text-white font-sans"
+              className="font-bebas text-[2.15rem] sm:text-[2.85rem] md:text-[3.4rem] lg:text-[58px] tracking-[0.025em] uppercase leading-[0.95] text-white"
             >
               GITHUB{" "}
               <RoughAnnotate
@@ -357,6 +357,7 @@ export default function GitHubContributions() {
                     src={data.profile.avatar_url}
                     alt={data.profile.name || "Wasim Aktar"}
                     fill
+                    sizes="48px"
                     className="object-cover"
                   />
                 ) : (
