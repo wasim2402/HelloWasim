@@ -21,6 +21,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: "700", variable:
 const instrument = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hello-wasim.vercel.app"),
   title: "Wasim Aktar - Portfolio",
   description:
     "Modern portfolio website showcasing full-stack development and UI/UX design skills. Built with Next.js, React, and Tailwind CSS.",
@@ -30,15 +31,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://wasimaktar.dev",
-    title: "Wasim Aktar",
-    description: "Modern portfolio website showcasing full-stack development and UI/UX design skills.",
+    url: "https://hello-wasim.vercel.app",
+    title: "Wasim Aktar — Software Engineer",
+    description: "Building digital experiences with code & creativity.",
     siteName: "Wasim Aktar Portfolio",
+    images: [
+      {
+        url: "https://hello-wasim.vercel.app/og-image.png",
+        secureUrl: "https://hello-wasim.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Wasim Aktar — Software Engineer",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wasim Aktar",
-    description: "Modern portfolio website showcasing full-stack development and UI/UX design skills.",
+    title: "Wasim Aktar — Software Engineer",
+    description: "Building digital experiences with code & creativity.",
+    images: ["https://hello-wasim.vercel.app/og-image.png"],
     creator: "@wasimaktar",
   },
   robots: {
