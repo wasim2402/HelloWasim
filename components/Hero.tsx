@@ -31,12 +31,12 @@ const LightningGraphic = () => (
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen bg-[#F7F7F7] flex items-center justify-center relative overflow-hidden text-black pt-32 pb-20 selection:bg-black selection:text-[#F7F7F7]">
+    <section id="hero" className="min-h-[100svh] bg-[#F7F7F7] flex flex-col items-center justify-center relative overflow-hidden text-black pt-24 pb-32 md:pt-32 md:pb-20 selection:bg-black selection:text-[#F7F7F7]">
 
-      <div className="w-full relative flex flex-col items-center justify-center h-full z-10 mt-0">
+      <div className="w-full relative flex flex-col items-center justify-center h-full z-10 mt-0 px-4">
 
         {/* Giant Typography Background */}
-        <div className={`relative w-full flex flex-col items-center justify-center pointer-events-none z-10 font-extrabold text-black tracking-tighter ${archivo.className}`} style={{ fontSize: 'clamp(4rem, 13.2vw, 184px)', lineHeight: '0.9' }}>
+        <div className={`relative w-full flex flex-col items-center justify-center pointer-events-none z-10 font-extrabold text-black tracking-tighter ${archivo.className}`} style={{ fontSize: 'clamp(2.65rem, 12.6vw, 184px)', lineHeight: '0.9' }}>
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
@@ -76,16 +76,16 @@ export default function Hero() {
         {/* Center Profile Image Card Placeholder */}
         <div
           id="hero-profile-placeholder"
-          className="absolute left-1/2 top-[113%] -translate-x-1/2 -translate-y-1/2 z-30 w-[140px] h-[160px] md:w-[180px] md:h-[200px] lg:w-[220px] lg:h-[240px] rounded-2xl pointer-events-none opacity-0"
+          className="relative mx-auto mt-6 md:mt-0 md:absolute md:left-1/2 md:top-[113%] md:-translate-x-1/2 md:-translate-y-1/2 z-30 w-[136px] h-[160px] md:w-[180px] md:h-[200px] lg:w-[220px] lg:h-[240px] rounded-2xl pointer-events-none opacity-0"
         />
 
       </div>
 
       {/* Bottom Corner Elements */}
-      <div className="absolute -bottom-2 left-16 md:bottom-0 md:left-32 lg:bottom-2 lg:left-36 z-30">
+      <div className="absolute bottom-5 left-5 sm:left-8 md:bottom-0 md:left-32 lg:bottom-2 lg:left-36 z-30">
         <motion.p
           className={`tracking-tighter text-black ${archivo.className}`}
-          style={{ fontSize: 'clamp(2.5rem, 5vw, 68px)', lineHeight: '1', fontWeight: 600 }}
+          style={{ fontSize: 'clamp(1.75rem, 5vw, 68px)', lineHeight: '1', fontWeight: 600 }}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -94,7 +94,7 @@ export default function Hero() {
         </motion.p>
       </div>
 
-      <div className="absolute bottom-2 right-4 md:bottom-8 md:right-10 lg:right-12 z-30 flex flex-col items-end gap-2">
+      <div className="absolute bottom-5 right-5 sm:right-8 md:bottom-8 md:right-10 lg:right-12 z-30 flex flex-col items-end gap-2">
 
 
         {/* Buttons */}
@@ -106,14 +106,14 @@ export default function Hero() {
         >
           <Link
             href="/blogs"
-            className="px-4 py-2 md:py-2.5 bg-[#111111] text-white rounded-lg md:rounded-xl font-semibold text-[10px] md:text-xs hover:bg-[#333] hover:scale-105 transition-all w-full text-center whitespace-nowrap shadow-xl"
+            className="btn-tactile px-4 py-2 md:py-2.5 text-white rounded-xl font-semibold text-[10px] md:text-xs hover:scale-105 w-full text-center whitespace-nowrap"
           >
             Read Blogs
           </Link>
           <a
             href="/Wasim_ResumeLatest.pdf"
             download
-            className="px-4 py-2 md:py-2.5 bg-[#111111] text-white rounded-lg md:rounded-xl font-semibold text-[10px] md:text-xs hover:bg-[#333] hover:scale-105 transition-all w-full text-center whitespace-nowrap shadow-xl"
+            className="btn-tactile px-4 py-2 md:py-2.5 text-white rounded-xl font-semibold text-[10px] md:text-xs hover:scale-105 w-full text-center whitespace-nowrap"
           >
             Download Resume
           </a>

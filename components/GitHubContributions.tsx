@@ -3,7 +3,22 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { ExternalLink, GitCommit, Calendar, Flame, Trophy, RotateCw } from "lucide-react"
+import { PikaIcon } from "@pikaicons/react"
+import {
+  CalendarIcon,
+  ExternalLinkSquareIcon,
+  FireIcon,
+  GitBranchIcon,
+  RefreshIcon,
+  TrophyIcon,
+} from "@pikaicons/core-free"
+import { Focusable } from "react-aria-components"
+import { RoughAnnotate } from "./ui/RoughAnnotate"
+import { Skeleton, SkeletonText } from "./base/skeleton/skeleton"
+import { Chip } from "./base/badges/chip"
+import { Button, ButtonLink } from "./base/buttons/button"
+import { Tooltip, TooltipTrigger } from "./base/tooltip/tooltip"
+import { toast } from "./base/toast/toast"
 
 interface DayContribution {
   date: string
@@ -29,6 +44,14 @@ interface ApiResponse {
   contributions?: DayContribution[]
   error?: string
 }
+
+const LEVEL_COLORS = [
+  "bg-[#181818] border border-white/[0.04]",
+  "bg-[#D8F999]/25 border border-[#D8F999]/20",
+  "bg-[#D8F999]/50 border border-[#D8F999]/40",
+  "bg-[#D8F999]/75 border border-[#D8F999]/60",
+  "bg-[#D8F999] border border-white/50",
+] as const
 
 export default function GitHubContributions() {
   const [data, setData] = useState<ApiResponse | null>(null)
@@ -66,12 +89,25 @@ export default function GitHubContributions() {
       const json: ApiResponse = await res.json()
       if (json.success && json.contributions) {
         setData(json)
+        if (isManual) {
+          toast.success("GitHub activity synced", {
+            description: "Showing latest commit activity from GitHub.",
+          })
+        }
       } else {
-        setError(json.error || "Unable to load contribution data.")
+        const msg = json.error || "Unable to load contribution data."
+        setError(msg)
+        if (isManual) {
+          toast.error("Sync failed", { description: msg })
+        }
       }
     } catch (err: any) {
       console.error("Error loading GitHub contributions:", err)
-      setError(err.message || "Failed to load GitHub data.")
+      const msg = err.message || "Failed to load GitHub data."
+      setError(msg)
+      if (isManual) {
+        toast.error("Sync failed", { description: msg })
+      }
     } finally {
       setLoading(false)
       setIsRefreshing(false)
@@ -218,20 +254,12 @@ export default function GitHubContributions() {
     }
   }, [data, weeks])
 
-  // Get color for contribution level (Level 0 to 4 in crimson #C8102E)
+  // Get color for contribution level (Level 0 to 4 in #D8F999)
   const getCellColor = (level: number) => {
-    switch (level) {
-      case 1:
-        return "bg-[#4A0A14] border border-[#C8102E]/25"
-      case 2:
-        return "bg-[#800D1F] border border-[#C8102E]/40"
-      case 3:
-        return "bg-[#C8102E] border border-[#E62343]/60 shadow-[0_0_8px_rgba(200,16,46,0.4)]"
-      case 4:
-        return "bg-[#FF3355] border border-white/50 shadow-[0_0_12px_rgba(255,51,85,0.65)]"
-      default:
-        return "bg-[#181818] border border-white/[0.04]"
-    }
+    const base = LEVEL_COLORS[level] ?? LEVEL_COLORS[0]
+    if (level === 3) return `${base} shadow-[0_0_8px_rgba(216,249,153,0.35)]`
+    if (level === 4) return `${base} shadow-[0_0_12px_rgba(216,249,153,0.6)]`
+    return base
   }
 
   const formatTooltipDate = (dateStr: string) => {
@@ -254,54 +282,74 @@ export default function GitHubContributions() {
         <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
               <span className="text-[11px] font-bold tracking-[0.2em] text-white/60 uppercase font-mono">
                 ACTIVITY — LIVE FETCHED FROM GITHUB API
               </span>
             </div>
             <h2
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-extrabold tracking-tighter uppercase leading-[0.95] text-white font-sans"
+              className="text-[2.1rem] sm:text-5xl md:text-7xl lg:text-[76px] font-extrabold tracking-tighter uppercase leading-[0.95] text-white font-sans"
             >
-              GITHUB CONTRIBUTIONS
+              GITHUB{" "}
+              <RoughAnnotate
+                type="underline"
+                color="#C8102E"
+                strokeWidth={4}
+                padding={4}
+                delay={200}
+              >
+                CONTRIBUTIONS
+              </RoughAnnotate>
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => fetchData(true)}
-              disabled={loading || isRefreshing}
-              title="Fetch latest live commits from GitHub"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 bg-white/[0.03] hover:bg-white/10 hover:border-white/30 text-neutral-300 hover:text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 disabled:opacity-50"
-            >
-              <RotateCw
-                className={`w-3.5 h-3.5 transition-transform duration-500 ${
-                  isRefreshing ? "animate-spin text-[#C8102E]" : ""
-                }`}
-              />
-              <span className="hidden sm:inline">
-                {isRefreshing ? "SYNCING..." : "SYNC"}
-              </span>
-            </button>
+            <TooltipTrigger delay={150}>
+              <Focusable>
+                <Button
+                  variant="secondary"
+                  onClick={() => fetchData(true)}
+                  disabled={loading || isRefreshing}
+                  aria-label="Fetch latest live commits from GitHub"
+                  className="btn-tactile !h-auto inline-flex items-center gap-2 px-4 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider disabled:opacity-50"
+                >
+                  <PikaIcon
+                    icon={RefreshIcon}
+                    size={14}
+                    className={`transition-transform duration-500 ${
+                      isRefreshing ? "animate-spin text-[#C8102E]" : ""
+                    }`}
+                  />
+                  <span className="hidden sm:inline">
+                    {isRefreshing ? "SYNCING..." : "SYNC"}
+                  </span>
+                </Button>
+              </Focusable>
+              <Tooltip className="dark">Sync latest GitHub commits</Tooltip>
+            </TooltipTrigger>
 
-            <a
+            <ButtonLink
+              variant="secondary"
               href="https://github.com/wasim2402"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/15 bg-white/[0.03] hover:bg-white/10 hover:border-white/30 text-neutral-300 hover:text-white font-mono text-xs uppercase tracking-wider transition-all duration-200 w-fit group"
+              className="btn-tactile !h-auto inline-flex items-center gap-2 px-5 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider w-fit group"
             >
               <span>VIEW PROFILE</span>
-              <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+              <PikaIcon
+                icon={ExternalLinkSquareIcon}
+                size={14}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </ButtonLink>
           </div>
         </div>
 
         {/* Main Dashboard Card */}
-        <div className="bg-[#0e0e0e] border border-white/10 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
-          {/* Ambient subtle crimson glow */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#C8102E]/[0.05] blur-[120px] pointer-events-none rounded-full" />
+        <div className="dark bg-[#151517] border border-white/10 rounded-2xl p-5 sm:p-8 md:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
 
           {/* Profile Header Row */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 md:pb-8 mb-6 md:mb-8 border-b border-white/10">
             <div className="flex items-center gap-4">
               <div className="relative w-12 h-12 rounded-full border border-white/20 overflow-hidden bg-neutral-900 flex-shrink-0">
                 {data?.profile?.avatar_url ? (
@@ -334,21 +382,26 @@ export default function GitHubContributions() {
             </div>
 
             {/* Year / Total Badge */}
-            <div className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-1.5 rounded-full border border-[#C8102E]/30 bg-[#C8102E]/10 text-xs font-mono font-medium text-[#C8102E]">
+            <Chip
+              variant="subtle"
+              className="self-start sm:self-auto !rounded-full px-4 py-1.5 gap-2 border border-[#C8102E]/35 !bg-[#C8102E]/10 text-xs font-mono font-medium !text-[#C8102E]"
+            >
               <span className="w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
               <span>
                 {stats.year} · {stats.total.toLocaleString()} CONTRIBUTIONS
               </span>
-            </div>
+            </Chip>
           </div>
 
           {/* Contribution Heatmap Stage */}
           {loading ? (
-            /* Skeleton Loading State */
-            <div className="py-6 flex flex-col gap-3 animate-pulse">
-              <div className="h-4 w-48 bg-white/5 rounded" />
-              <div className="h-36 w-full bg-white/5 rounded-xl" />
-              <div className="h-4 w-32 bg-white/5 rounded self-end mt-2" />
+            /* BoardUI Skeleton Loading State */
+            <div className="py-6 flex flex-col gap-4">
+              <Skeleton shape="text" className="h-4 w-48" />
+              <Skeleton shape="rect" className="h-32 w-full" />
+              <div className="flex justify-end">
+                <SkeletonText lines={1} className="w-32" />
+              </div>
             </div>
           ) : error ? (
             /* Graceful Error State */
@@ -370,7 +423,7 @@ export default function GitHubContributions() {
             <div className="relative">
               {/* Horizontally scrollable container on smaller screens */}
               <div className="overflow-x-auto pb-4 pt-1 [scrollbar-width:none] -mx-2 px-2">
-                <div className="min-w-[780px] select-none">
+                <div className="w-max pr-2 select-none">
                   {/* Month Labels Header aligned with week columns */}
                   <div className="flex gap-1.5 mb-2">
                     <div className="w-6 sm:w-7 flex-shrink-0" />
@@ -482,11 +535,12 @@ export default function GitHubContributions() {
               <div className="flex items-center justify-end gap-2 mt-4 text-xs font-mono text-neutral-400">
                 <span>Less</span>
                 <div className="flex gap-1 items-center">
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#181818] border border-white/[0.04]" />
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#4A0A14] border border-[#C8102E]/25" />
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#800D1F] border border-[#C8102E]/40" />
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#C8102E] border border-[#E62343]/60" />
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FF3355] border border-white/50" />
+                  {LEVEL_COLORS.map((colorClass, idx) => (
+                    <span
+                      key={idx}
+                      className={`w-2.5 h-2.5 rounded-[2px] ${colorClass}`}
+                    />
+                  ))}
                 </div>
                 <span>More</span>
               </div>
@@ -498,7 +552,7 @@ export default function GitHubContributions() {
             {/* Total Contributions */}
             <div className="flex flex-col">
               <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <GitCommit className="w-3.5 h-3.5 text-[#C8102E]" />
+                <PikaIcon icon={GitBranchIcon} size={14} className="text-[#C8102E]" />
                 TOTAL COMMITS
               </span>
               <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
@@ -509,7 +563,7 @@ export default function GitHubContributions() {
             {/* Active Weeks */}
             <div className="flex flex-col">
               <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
+                <PikaIcon icon={CalendarIcon} size={14} className="text-[#C8102E]" />
                 ACTIVE WEEKS
               </span>
               <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
@@ -520,7 +574,7 @@ export default function GitHubContributions() {
             {/* Best Day */}
             <div className="flex flex-col">
               <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-[#C8102E]" />
+                <PikaIcon icon={TrophyIcon} size={14} className="text-[#C8102E]" />
                 BEST DAY
               </span>
               <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight truncate">
@@ -531,7 +585,7 @@ export default function GitHubContributions() {
             {/* Current Streak */}
             <div className="flex flex-col">
               <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-[#C8102E]" />
+                <PikaIcon icon={FireIcon} size={14} className="text-[#C8102E]" />
                 CURRENT STREAK
               </span>
               <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">

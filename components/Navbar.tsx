@@ -2,7 +2,11 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { MoreHorizontal, X } from "lucide-react"
+import { PikaIcon } from "@pikaicons/react"
+import {
+  MultipleCrossCancelIcon,
+  ThreeDotsMenuHorizontalIcon,
+} from "@pikaicons/core-free"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 
@@ -46,12 +50,12 @@ export default function Navbar() {
       initial={{ y: -100, x: "-50%" }}
       animate={{ y: 0, x: "-50%" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-8 left-1/2 z-[100]"
+      className="fixed top-4 sm:top-6 md:top-8 left-1/2 z-[100]"
     >
       <motion.div 
         layout
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="bg-[#111111] rounded-2xl p-2 flex flex-col shadow-2xl w-[280px] md:w-[320px] overflow-hidden"
+        className="bg-[#111111] border border-white/10 rounded-2xl p-2 flex flex-col w-[calc(100vw-2rem)] max-w-[296px] md:max-w-[320px] md:w-[320px] overflow-hidden"
       >
         {/* Top Row: Logo & Button */}
         <div className="flex items-center justify-between pl-4">
@@ -70,10 +74,14 @@ export default function Navbar() {
           <motion.button 
             layout
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
-            className="w-[44px] h-[36px] md:w-[48px] md:h-[40px] bg-[#F3F2EE] rounded-lg flex items-center justify-center text-[#111111] hover:bg-white transition-colors cursor-pointer"
+            className="btn-tactile-light w-[44px] h-[36px] md:w-[48px] md:h-[40px] rounded-xl flex items-center justify-center text-[#111111] cursor-pointer"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMobileMenuOpen ? <X size={18} /> : <MoreHorizontal size={20} />}
+            {isMobileMenuOpen ? (
+              <PikaIcon icon={MultipleCrossCancelIcon} size={18} />
+            ) : (
+              <PikaIcon icon={ThreeDotsMenuHorizontalIcon} size={20} />
+            )}
           </motion.button>
         </div>
 
@@ -96,7 +104,7 @@ export default function Navbar() {
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: -20, opacity: 0 }}
                   transition={{ delay: index * 0.05 + 0.1, duration: 0.3, ease: "easeOut" }}
-                  className="bg-[#F3F2EE] text-[#111111] px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-white hover:scale-105 transition-all w-fit cursor-pointer select-none block"
+                  className="btn-tactile-light text-[#111111] px-4 py-1.5 rounded-xl text-sm font-semibold hover:scale-105 w-fit cursor-pointer select-none block"
                 >
                   {item.name}
                 </motion.a>

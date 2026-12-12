@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Archivo } from "next/font/google"
-import { ArrowDown } from "lucide-react"
+import { PikaIcon } from "@pikaicons/react"
+import { ArrowDownIcon } from "@pikaicons/core-free"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -188,10 +189,10 @@ export default function InteractiveFallingTypography() {
     const isDesktop = window.innerWidth >= 1024
     const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024
 
-    // Responsive scaling
-    const scale = isDesktop ? 1 : isTablet ? 0.72 : 0.5
+    // Responsive scaling (keep mobile x-scatter narrower so fallen letters stay visible)
+    const xScale = isDesktop ? 1 : isTablet ? 0.68 : 0.34
+    const yScale = isDesktop ? 1 : isTablet ? 0.72 : 0.45
     const rotScale = isDesktop ? 1 : isTablet ? 0.75 : 0.55
-    const scrollDistance = isDesktop ? 2600 : isTablet ? 2200 : 1800
 
     // Master Scroll-Driven Falling Timeline (synchronized with smooth scroll & Lenis)
     const tl = gsap.timeline({
@@ -235,24 +236,24 @@ export default function InteractiveFallingTypography() {
           keyframes: [
             {
               // Stage 1: Individual letter breakaway & lean
-              x: charModel.breakX * scale,
-              y: 40 * scale,
+              x: charModel.breakX * xScale,
+              y: 40 * yScale,
               rotation: charModel.breakRotate * rotScale,
               duration: 0.08,
               ease: "power1.in",
             },
             {
               // Stage 2: Heavy gravity fall with increasing momentum
-              x: charModel.midX * scale,
-              y: (charModel.finalY * 0.55) * scale,
+              x: charModel.midX * xScale,
+              y: (charModel.finalY * 0.55) * yScale,
               rotation: charModel.midRotate * rotScale,
               duration: 0.14,
               ease: "power2.in",
             },
             {
               // Stage 3: Lands in resting position at bottom (letters stay active & visible)
-              x: charModel.finalX * scale,
-              y: charModel.finalY * scale,
+              x: charModel.finalX * xScale,
+              y: charModel.finalY * yScale,
               rotation: charModel.finalRotate * rotScale,
               opacity: 0.85,
               duration: 0.12,
@@ -429,25 +430,14 @@ export default function InteractiveFallingTypography() {
       id="kinetic-philosophy"
       className="relative w-full h-[220vh] min-h-[220vh] bg-[#111111] text-white selection:bg-white selection:text-black"
     >
-      {/* Sticky 100vh Stage Container */}
+      {/* Sticky 100dvh Stage Container */}
       <div
         ref={pinContainerRef}
-        className="sticky top-0 w-full h-screen h-[100dvh] flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8 md:px-12"
+        className="sticky top-0 w-full h-[100dvh] flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-8 md:px-12 bg-[#111111]"
       >
-        {/* Subtle Ambient Radial Glow */}
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,rgba(200,16,46,0.08)_0%,transparent_70%)] z-0" />
-
-        {/* Subtle Grid Accent Pattern */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.03] z-0"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='32' height='32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E")`,
-            backgroundSize: "32px 32px",
-          }}
-        />
 
         {/* Top Section Metadata Tag */}
-        <div className="absolute top-10 left-6 md:left-14 flex items-center gap-3 z-10 pointer-events-none">
+        <div className="absolute top-20 sm:top-10 left-6 md:left-14 flex items-center gap-3 z-10 pointer-events-none">
           <span className="w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
           <span className="text-[11px] font-bold tracking-[0.25em] text-white/50 uppercase">
             Engineering Creed
@@ -495,7 +485,7 @@ export default function InteractiveFallingTypography() {
                                   : "text-white hover:text-neutral-100"
                               }`}
                               style={{
-                                fontSize: "clamp(2.3rem, 5.8vw, 5.4rem)",
+                                fontSize: "clamp(1.85rem, 6.2vw, 5.4rem)",
                                 letterSpacing: "-0.035em",
                               }}
                             >
@@ -520,7 +510,7 @@ export default function InteractiveFallingTypography() {
           <span className="text-[10px] md:text-xs font-mono tracking-widest uppercase">
             Scroll down to release gravity
           </span>
-          <ArrowDown className="w-4 h-4 animate-bounce text-[#C8102E]" />
+          <PikaIcon icon={ArrowDownIcon} size={16} className="animate-bounce text-[#C8102E]" />
         </div>
 
         {/* Final Transition Statement (Revealed in center after typography falls) */}
@@ -537,7 +527,7 @@ export default function InteractiveFallingTypography() {
 
           <h2
             className={`text-white font-extrabold tracking-tighter uppercase leading-[0.92] ${archivo.className}`}
-            style={{ fontSize: "clamp(2.2rem, 5.4vw, 5rem)" }}
+            style={{ fontSize: "clamp(1.95rem, 5.4vw, 5rem)" }}
           >
             LET&apos;S BUILD
             <br />
@@ -552,7 +542,7 @@ export default function InteractiveFallingTypography() {
 
           <div className="mt-8 flex items-center gap-2 text-xs font-mono tracking-widest text-neutral-500 uppercase">
             <span>Explore GitHub Activity</span>
-            <ArrowDown className="w-3.5 h-3.5 text-[#C8102E]" />
+            <PikaIcon icon={ArrowDownIcon} size={14} className="text-[#C8102E]" />
           </div>
         </div>
       </div>

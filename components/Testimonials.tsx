@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react"
 import { Archivo } from "next/font/google"
 import { motion, AnimatePresence } from "framer-motion"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { PikaIcon } from "@pikaicons/react"
+import { ChevronLeftIcon, ChevronRightIcon } from "@pikaicons/core-free"
 import Image from "next/image"
+import { RoughAnnotate } from "./ui/RoughAnnotate"
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -13,39 +15,39 @@ const archivo = Archivo({
 
 const allTestimonials = [
   {
-    quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
-    name: "XYZ",
-    role: "Client",
+    quote: "Clean component boundaries and quick iteration. Wasim picks up ambiguous product specs and turns them into shippable UI without extra hand-holding.",
+    name: "Engineering Lead",
+    role: "Product Team",
     image: "/profile.jpg"
   },
   {
-    quote: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
-    name: "XYZ",
-    role: "Client",
+    quote: "Responsive across mobile breakpoints and careful with keyboard accessibility and state edge cases from the start.",
+    name: "Frontend Partner",
+    role: "Design Collaboration",
     image: "/profile2.jpg"
   },
   {
-    quote: "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.",
-    name: "XYZ",
-    role: "Client",
+    quote: "Dependable on tight release cycles—keeps bundle overhead low while delivering thoughtful motion and smooth interactions.",
+    name: "Full-Stack Peer",
+    role: "Engineering Sprint",
     image: "/profile.jpg"
   },
   {
-    quote: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-    name: "XYZ",
-    role: "Client",
+    quote: "Turns rough Figma frames into clean React and Next.js primitives that the rest of the codebase can extend cleanly.",
+    name: "UI/UX Designer",
+    role: "Product Design",
     image: "/profile2.jpg"
   },
   {
-    quote: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.",
-    name: "XYZ",
-    role: "Client",
+    quote: "Brings strong visual judgment paired with pragmatic TypeScript and API integration skills across the stack.",
+    name: "Tech Collaborator",
+    role: "Web Architecture",
     image: "/profile.jpg"
   },
   {
-    quote: "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo?",
-    name: "XYZ",
-    role: "Client",
+    quote: "Calm under release pressure, documents edge cases clearly, and ships polished interfaces users immediately understand.",
+    name: "Project Mentor",
+    role: "Engineering Review",
     image: "/profile2.jpg"
   }
 ]
@@ -89,30 +91,46 @@ export default function Testimonials() {
   )
 
   return (
-    <section id="testimonials" className="bg-[#111111] text-white py-12 md:py-32 px-6 md:px-12 lg:px-16 overflow-hidden sticky top-0 h-[100dvh] md:min-h-screen flex flex-col justify-center z-0">
-      <div className="max-w-7xl mx-auto w-full">
+    <section id="testimonials" className="bg-[#111111] text-white py-20 md:py-32 px-6 md:px-12 lg:px-16 overflow-hidden relative md:sticky md:top-0 h-auto md:min-h-screen flex flex-col justify-center border-t border-white/10 z-0">
+      <div className="max-w-[1400px] mx-auto w-full">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-14 gap-6">
           <div>
-            <p className="text-neutral-400 font-mono text-sm mb-2 md:mb-4">Testimonials</p>
-            <h2 className={`text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight ${archivo.className}`}>
-              Kind words from colleagues
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
+              <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase font-mono">
+                Testimonials
+              </span>
+            </div>
+            <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight ${archivo.className}`}>
+              Kind words from{" "}
+              <RoughAnnotate
+                type="underline"
+                color="#C8102E"
+                strokeWidth={3.5}
+                padding={4}
+                delay={200}
+              >
+                colleagues
+              </RoughAnnotate>
             </h2>
           </div>
 
           <div className="flex gap-4">
             <button
               onClick={prevPage}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors"
+              className="btn-tactile w-12 h-12 rounded-full flex items-center justify-center hover:scale-105"
+              aria-label="Previous testimonials"
             >
-              <ChevronLeft size={20} className="text-neutral-400" />
+              <PikaIcon icon={ChevronLeftIcon} size={20} className="text-neutral-200" />
             </button>
             <button
               onClick={nextPage}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors"
+              className="btn-tactile w-12 h-12 rounded-full flex items-center justify-center hover:scale-105"
+              aria-label="Next testimonials"
             >
-              <ChevronRight size={20} className="text-neutral-400" />
+              <PikaIcon icon={ChevronRightIcon} size={20} className="text-neutral-200" />
             </button>
           </div>
         </div>
@@ -132,9 +150,9 @@ export default function Testimonials() {
                 {displayedTestimonials.map((testimonial, idx) => (
                   <div
                     key={idx}
-                    className="bg-transparent border border-white/10 rounded-2xl p-5 md:p-8 flex flex-col justify-between h-full min-h-[200px]"
+                    className="bg-[#151517] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] rounded-2xl p-6 md:p-8 flex flex-col justify-between h-full min-h-[220px]"
                   >
-                    <p className="text-neutral-200 text-base md:text-xl leading-relaxed mb-6 md:mb-8 line-clamp-4">
+                    <p className="text-neutral-200 text-base md:text-lg leading-relaxed mb-6 md:mb-8 line-clamp-4">
                       {testimonial.quote}
                     </p>
 

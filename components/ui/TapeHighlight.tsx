@@ -1,37 +1,100 @@
 "use client"
 
-import React from "react"
+import React, { useEffect, useRef, useState } from "react"
+import { annotate } from "rough-notation"
 
 interface TapeHighlightProps {
   children: React.ReactNode
   className?: string
   textClassName?: string
+  color?: string
+  delay?: number
+  animationDuration?: number
+  iterations?: number
 }
 
+/**
+ * Upgraded marker highlight powered by RoughNotation.
+ * Draws animated crimson brush strokes across one or more wrapped lines when
+ * scrolled into view, transitioning text contrast smoothly as the stroke lands.
+ */
 export function TapeHighlight({
   children,
   className = "",
   textClassName = "text-white font-normal",
+  color = "#C8102E",
+  delay = 150,
+  animationDuration = 850,
+  iterations = 3,
 }: TapeHighlightProps) {
+  const spanRef = useRef<HTMLSpanElement>(null)
+  const [highlighted, setHighlighted] = useState(false)
+
+  useEffect(() => {
+    const el = spanRef.current
+    if (!el) return
+
+    let cancelled = false
+    let showTimer: ReturnType<typeof setTimeout> | null = null
+    let textTimer: ReturnType<typeof setTimeout> | null = null
+
+    const annotation = annotate(el, {
+      type: "highlight",
+      color,
+      iterations,
+      animationDuration,
+      multiline: true,
+    })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect()
+            showTimer = setTimeout(() => {
+              if (cancelled) return
+              const reveal = () => {
+                if (cancelled) return
+                requestAnimationFrame(() => {
+                  if (cancelled) return
+                  annotation.show()
+                  textTimer = setTimeout(() => {
+                    if (!cancelled) setHighlighted(true)
+                  }, 120)
+                })
+              }
+
+              if (typeof document !== "undefined" && document.fonts?.ready) {
+                document.fonts.ready.then(reveal)
+              } else {
+                reveal()
+              }
+            }, delay)
+          }
+        }
+      },
+      { threshold: 0.3 }
+    )
+
+    observer.observe(el)
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+      if (showTimer) clearTimeout(showTimer)
+      if (textTimer) clearTimeout(textTimer)
+      annotation.remove()
+    }
+  }, [color, delay, animationDuration, iterations])
+
   return (
     <span
-      className={`relative inline-block mx-1 px-2.5 sm:px-3 py-0.5 sm:py-1 align-baseline select-none whitespace-nowrap ${className}`}
+      ref={spanRef}
+      className={`relative z-10 inline mx-1 px-2 sm:px-2.5 py-0.5 align-baseline select-none box-decoration-clone transition-colors duration-300 ${
+        highlighted ? textClassName : `${textClassName} !text-[#111111]`
+      } ${className}`.trim()}
     >
-      {/* Authentic Torn Highlighter Block */}
-      <svg
-        viewBox="0 0 200 50"
-        preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full -z-0 pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.18)]"
-        fill="#C8102E"
-        aria-hidden="true"
-      >
-        <path d="M 5 6 L 15 4.5 L 30 5.5 L 50 3.5 L 75 5 L 100 3 L 130 4.5 L 160 3 L 185 4.5 L 194 5.5 L 196 10 L 193 15 L 197 21 L 194 27 L 198 33 L 193 39 L 197 45 L 193 48 L 180 47 L 155 48.5 L 130 47 L 105 48 L 80 46.5 L 55 48 L 30 46.5 L 15 48 L 5 47 L 7 42 L 3 36 L 8 30 L 4 24 L 7 18 L 3 12 L 6 7 Z" />
-      </svg>
-
-      {/* Text Content */}
-      <span className={`relative z-10 leading-none ${textClassName}`}>
-        {children}
-      </span>
+      {children}
     </span>
   )
 }

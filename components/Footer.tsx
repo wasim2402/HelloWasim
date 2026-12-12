@@ -1,7 +1,6 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Github, Linkedin, Twitter, Instagram, Mail, Heart } from "lucide-react"
 import { useTheme } from "./ThemeProvider"
 
 import { Inter } from "next/font/google"
@@ -25,19 +24,19 @@ export default function Footer() {
           backgroundSize: '24px 24px'
         }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 w-full relative z-10">
         <div className="flex flex-col items-center space-y-8 pb-0">
 
           {/* Navigation Links */}
           <div className="flex flex-col items-center space-y-4">
-            <h2 className="text-white/70 font-semibold tracking-wider text-base uppercase">Quick Links</h2>
-            <div className="flex flex-wrap justify-center gap-8 text-sm">
+            <h2 className="text-white/60 font-mono font-semibold tracking-[0.2em] text-xs uppercase">Quick Links</h2>
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-8 text-sm">
               {["About", "Skills", "Projects", "Contact"].map((item) => (
                 <motion.a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  whileHover={{ scale: 1.1 }}
-                  className="text-white hover:text-white transition-colors duration-200"
+                  whileHover={{ y: -1 }}
+                  className="text-neutral-300 hover:text-white transition-colors duration-200"
                 >
                   {item}
                 </motion.a>
@@ -46,18 +45,14 @@ export default function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="text-center text-white/70 text-sm">
-            <p className="flex items-center justify-center space-x-1">
-              <span>© {new Date().getFullYear()} Wasim Aktar. Made with</span>
-              <Heart size={16} className={`text-red-500 animate-pulse`} />
-              <span>and lots of coffee</span>
-            </p>
+          <div className="text-center text-neutral-400 text-xs font-mono tracking-wider">
+            <p>© {new Date().getFullYear()} Wasim Aktar. All rights reserved.</p>
           </div>
         </div>
       </div>
 
       {/* Watermark Branding */}
-      <div className="w-full flex justify-center -mt-6 pointer-events-none select-none overflow-hidden relative z-10">
+      <div className="w-full flex justify-center -mt-2 sm:-mt-4 md:-mt-6 pb-2 md:pb-0 pointer-events-none select-none overflow-hidden relative z-10">
         <span
           className={`text-[18vw] font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/0 to-white/20 tracking-tighter leading-none ${inter.className}`}
           style={{ marginBottom: '-4.5vw' }}

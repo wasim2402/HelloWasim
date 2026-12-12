@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { Archivo } from "next/font/google"
 import { motion, useScroll, useTransform } from "framer-motion"
+import { RoughAnnotate } from "./ui/RoughAnnotate"
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -76,7 +77,16 @@ export default function WhatIDo() {
           <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 items-start relative h-full">
             <div className="md:col-span-5 lg:col-span-4 flex flex-col pt-[15vh] md:pt-[25vh]">
               <h2 className={`text-6xl md:text-7xl lg:text-[100px] font-semibold leading-[0.9] tracking-tighter mb-10 ${archivo.className}`}>
-                WHAT I<br />DO.
+                WHAT I<br />
+                <RoughAnnotate
+                  type="circle"
+                  color="#C8102E"
+                  strokeWidth={3}
+                  padding={8}
+                  delay={250}
+                >
+                  DO.
+                </RoughAnnotate>
               </h2>
               <p className="text-neutral-300 text-lg md:text-xl max-w-[400px] leading-relaxed font-light">
                 From brand identity to AI-powered websites<br className="hidden lg:block" />
@@ -124,7 +134,16 @@ export default function WhatIDo() {
         </div>
 
         <h2 className={`text-5xl font-semibold leading-[1] tracking-tighter mb-6 ${archivo.className}`}>
-          WHAT I<br />DO.
+          WHAT I<br />
+          <RoughAnnotate
+            type="circle"
+            color="#C8102E"
+            strokeWidth={3}
+            padding={6}
+            delay={250}
+          >
+            DO.
+          </RoughAnnotate>
         </h2>
 
         <p className="text-neutral-300 text-lg leading-relaxed font-light mb-16">

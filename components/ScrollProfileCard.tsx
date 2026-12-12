@@ -103,13 +103,20 @@ export default function ScrollProfileCard() {
       }, 0)
     }
 
-    // Wait a frame for React to render placeholders
+    // Wait a frame for React & fonts to settle before measuring placeholders
     const timeout = setTimeout(updateAnimation, 200)
+    const settledTimeout = setTimeout(() => {
+      updateAnimation()
+      ScrollTrigger.refresh()
+    }, 700)
 
     window.addEventListener("resize", updateAnimation)
+    window.addEventListener("orientationchange", updateAnimation)
     return () => {
       window.removeEventListener("resize", updateAnimation)
+      window.removeEventListener("orientationchange", updateAnimation)
       clearTimeout(timeout)
+      clearTimeout(settledTimeout)
       if (activeTimeline) {
         activeTimeline.scrollTrigger?.kill()
         activeTimeline.kill()
