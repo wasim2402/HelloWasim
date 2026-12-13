@@ -43,10 +43,10 @@ export default function Footer() {
           <div className="flex flex-col items-center space-y-4">
             <h2 className="text-white/60 font-mono font-semibold tracking-[0.2em] text-xs uppercase">Quick Links</h2>
             <div className="flex flex-wrap justify-center gap-5 sm:gap-8 text-sm">
-              {["About", "Skills", "Projects", "Contact"].map((item) => (
+              {["About", "Skills", "Projects", "Journal", "Contact"].map((item) => (
                 <motion.a
                   key={item}
-                  href={`#${item.toLowerCase()}`}
+                  href={item === "Journal" ? "/blogs" : `#${item.toLowerCase()}`}
                   whileHover={{ y: -1 }}
                   className="text-neutral-300 hover:text-white transition-colors duration-200"
                 >
