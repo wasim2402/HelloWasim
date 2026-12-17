@@ -27,19 +27,19 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 md:min-h-[500px] lg:min-h-[600px]">
 
           {/* Left Column: 'Hey!' and Bio intro */}
-          <div className="md:col-span-4 flex flex-col justify-between h-full pt-2 md:pt-10 pb-2 md:pb-4">
-            <div className="flex items-center gap-3 mb-4 md:mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#C8102E]"></span>
-              <span className="text-xs font-bold tracking-[0.2em] text-slate-900/60 uppercase">About</span>
+          <div className="md:col-span-4 flex flex-col justify-between h-full pt-2 md:pt-8 pb-2 md:pb-4">
+            <div className="flex items-center gap-2.5 mb-4 md:mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
+              <span className="text-xs font-medium tracking-[0.06em] text-neutral-600">About</span>
             </div>
             <h2
-              className={`font-semibold text-black tracking-tighter ${archivo.className} w-fit`}
+              className={`font-semibold text-[#111111] tracking-tighter ${archivo.className} w-fit`}
               style={{ fontSize: 'clamp(2.75rem, 6vw, 76px)', lineHeight: '1' }}
             >
-              Hey!
+              Hey
             </h2>
 
-            <p className="text-black text-base sm:text-lg md:text-xl leading-relaxed mt-6 md:mt-0 mb-2 md:mb-12 max-w-none md:max-w-[340px]">
+            <p className="text-[#1F1F1F] text-base sm:text-lg md:text-xl leading-relaxed mt-6 md:mt-0 mb-2 md:mb-12 max-w-none md:max-w-[340px]">
               I&apos;m Wasim, a <TapeHighlight delay={300}>Founding Engineer at Napplied</TapeHighlight>, where I build AI-powered digital experiences with a focus on modern frontend architecture, intuitive interfaces, and scalable products.
             </p>
           </div>
@@ -55,16 +55,16 @@ export default function About() {
           {/* Right Column: More Bio and Link */}
           <div className="md:col-span-4 flex flex-col justify-end h-full pb-2 md:pb-4 pt-2 md:pt-0">
             <div className="flex flex-col gap-5 md:gap-6 max-w-none md:max-w-[360px]">
-              <p className="text-black text-base md:text-lg leading-relaxed">
+              <p className="text-[#262626] text-base md:text-lg leading-relaxed">
                 I enjoy bringing together design, frontend engineering, and AI to create products that are both intuitive and impactful.
               </p>
-              <p className="text-black text-base md:text-lg leading-relaxed">
+              <p className="text-[#262626] text-base md:text-lg leading-relaxed">
                 Alongside my work, I&apos;m actively exploring Agentic AI, learning how autonomous AI systems can reason, use tools, and create smarter product experiences.
               </p>
 
               <Link
                 href="/blogs"
-                className="btn-tactile mt-4 inline-flex items-center gap-2 text-white font-medium w-fit px-5 py-2.5 rounded-xl hover:scale-[1.02]"
+                className="btn-tactile mt-4 inline-flex items-center gap-2 text-white text-sm font-medium w-fit px-5 py-2.5 rounded-xl active:scale-[0.98]"
               >
                 Read Blogs
                 <span className="flex items-center justify-center">

@@ -530,7 +530,7 @@ function ProjectDetails({
 
       {/* Title & Bold Description */}
       <h3
-        className={`font-manrope font-bold tracking-tight text-white leading-[1.08] mb-4 ${
+        className={`font-manrope font-semibold tracking-tight text-white leading-[1.08] mb-4 ${
           compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl lg:text-[42px]"
         }`}
       >
@@ -552,7 +552,7 @@ function ProjectDetails({
               key={point}
               className="font-manrope text-sm text-white/65 leading-relaxed"
             >
-              {point}
+              {point.replace(/\.$/, "")}
             </li>
           ))}
         </ul>
@@ -812,7 +812,7 @@ export default function Projects() {
                     onClick={() => scrollToProject(idx)}
                     aria-label={`Jump to project ${proj.id}: ${proj.title}`}
                     aria-current={isActive ? "step" : undefined}
-                    className={`font-mono text-[11px] px-2.5 py-1 rounded-[3px] border transition-all duration-200 cursor-pointer ${
+                    className={`font-mono text-[11px] px-2.5 py-1 rounded-[4px] border transition-[background-color,border-color,color] duration-150 cursor-pointer ${
                       isActive
                         ? "border-white bg-white text-[#222222] font-semibold"
                         : "border-white/15 text-white/50 hover:text-white hover:border-white/35"
@@ -857,7 +857,7 @@ export default function Projects() {
                       zIndex: 10 + index,
                     } as React.CSSProperties
                   }
-                  className={`project-stack-card relative origin-top will-change-transform rounded-[6px] border border-white/15 shadow-[0_-24px_60px_rgba(0,0,0,0.52)] p-5 lg:p-7 ${
+                  className={`project-stack-card relative origin-top will-change-transform rounded-lg border border-white/15 shadow-[0_-20px_50px_rgba(0,0,0,0.45)] p-5 lg:p-7 ${
                     index % 2 === 0 ? "bg-[#1C1C1C]" : "bg-[#242424]"
                   } ${isLast ? "mb-0" : "mb-[26vh]"}`}
                 >

@@ -1,8 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useTheme } from "./ThemeProvider"
-
 import { Inter } from "next/font/google"
 
 const inter = Inter({
@@ -11,8 +8,6 @@ const inter = Inter({
 })
 
 export default function Footer() {
-  const { getAccentColor } = useTheme()
-
 
   return (
     <footer className="pt-12 border-t border-white/10 relative overflow-hidden flex flex-col bg-[#050505]">
@@ -41,17 +36,16 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="flex flex-col items-center space-y-4">
-            <h2 className="text-white/60 font-mono font-semibold tracking-[0.2em] text-xs uppercase">Quick Links</h2>
-            <div className="flex flex-wrap justify-center gap-5 sm:gap-8 text-sm">
+            <h2 className="text-neutral-500 font-mono font-medium tracking-[0.06em] text-xs">Quick links</h2>
+            <div className="flex flex-wrap justify-center gap-6 sm:gap-8 text-sm">
               {["About", "Skills", "Projects", "Journal", "Contact"].map((item) => (
-                <motion.a
+                <a
                   key={item}
                   href={item === "Journal" ? "/blogs" : `#${item.toLowerCase()}`}
-                  whileHover={{ y: -1 }}
-                  className="text-neutral-300 hover:text-white transition-colors duration-200"
+                  className="text-neutral-300 hover:text-white transition-colors duration-150"
                 >
                   {item}
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>
@@ -66,7 +60,7 @@ export default function Footer() {
       {/* Watermark Branding */}
       <div className="w-full flex justify-center -mt-2 sm:-mt-4 md:-mt-6 pb-2 md:pb-0 pointer-events-none select-none overflow-hidden relative z-10">
         <span
-          className={`text-[18vw] font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/0 to-white/20 tracking-tighter leading-none ${inter.className}`}
+          className={`text-[18vw] font-bold text-white/[0.06] tracking-tighter leading-none ${inter.className}`}
           style={{ marginBottom: '-4.5vw' }}
         >
           Wasim

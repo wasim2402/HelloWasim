@@ -137,7 +137,7 @@ export function JournalLanding() {
           <div className="w-full lg:w-72 shrink-0">
             <SearchField
               aria-label="Search journal essays"
-              placeholder="Search essays or topics..."
+              placeholder="Search essays"
               size="small"
               shape="pill"
               value={query}

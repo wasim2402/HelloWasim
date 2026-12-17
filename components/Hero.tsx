@@ -167,14 +167,14 @@ export default function Hero({ ready = true }: HeroProps) {
         >
           <Link
             href="/blogs"
-            className="btn-tactile px-4 py-2 md:py-2.5 text-white rounded-xl font-semibold text-[10px] md:text-xs hover:scale-105 w-full text-center whitespace-nowrap"
+            className="btn-tactile px-4 py-2 md:py-2.5 text-white rounded-xl font-medium text-[11px] md:text-xs active:scale-[0.98] w-full text-center whitespace-nowrap"
           >
             Read Blogs
           </Link>
           <a
             href="/Wasim_ResumeLatest.pdf"
             download
-            className="btn-tactile-blue px-4 py-2 md:py-2.5 text-white rounded-xl font-semibold text-[10px] md:text-xs hover:scale-105 w-full text-center whitespace-nowrap"
+            className="btn-tactile-blue px-4 py-2 md:py-2.5 text-white rounded-xl font-medium text-[11px] md:text-xs active:scale-[0.98] w-full text-center whitespace-nowrap"
           >
             Download Resume
           </a>

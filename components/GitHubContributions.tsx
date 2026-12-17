@@ -256,10 +256,7 @@ export default function GitHubContributions() {
 
   // Get color for contribution level (Level 0 to 4 in #D8F999)
   const getCellColor = (level: number) => {
-    const base = LEVEL_COLORS[level] ?? LEVEL_COLORS[0]
-    if (level === 3) return `${base} shadow-[0_0_8px_rgba(216,249,153,0.35)]`
-    if (level === 4) return `${base} shadow-[0_0_12px_rgba(216,249,153,0.6)]`
-    return base
+    return LEVEL_COLORS[level] ?? LEVEL_COLORS[0]
   }
 
   const formatTooltipDate = (dateStr: string) => {
@@ -281,10 +278,10 @@ export default function GitHubContributions() {
         {/* Section Header */}
         <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-              <span className="text-[11px] font-bold tracking-[0.2em] text-white/60 uppercase font-mono">
-                ACTIVITY — LIVE FETCHED FROM GITHUB API
+              <span className="text-xs font-mono font-medium tracking-[0.04em] text-neutral-400">
+                GitHub activity · Live sync
               </span>
             </div>
             <h2
@@ -311,7 +308,7 @@ export default function GitHubContributions() {
                   onClick={() => fetchData(true)}
                   disabled={loading || isRefreshing}
                   aria-label="Fetch latest live commits from GitHub"
-                  className="btn-tactile !h-auto inline-flex items-center gap-2 px-4 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider disabled:opacity-50"
+                  className="btn-tactile !h-auto inline-flex items-center gap-2 px-4 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs disabled:opacity-50"
                 >
                   <PikaIcon
                     icon={RefreshIcon}
@@ -321,7 +318,7 @@ export default function GitHubContributions() {
                     }`}
                   />
                   <span className="hidden sm:inline">
-                    {isRefreshing ? "SYNCING..." : "SYNC"}
+                    {isRefreshing ? "Syncing..." : "Sync"}
                   </span>
                 </Button>
               </Focusable>
@@ -333,9 +330,9 @@ export default function GitHubContributions() {
               href="https://github.com/wasim2402"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile !h-auto inline-flex items-center gap-2 px-5 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider w-fit group"
+              className="btn-tactile !h-auto inline-flex items-center gap-2 px-5 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs w-fit group"
             >
-              <span>VIEW PROFILE</span>
+              <span>View Profile</span>
               <PikaIcon
                 icon={ExternalLinkSquareIcon}
                 size={14}
@@ -346,7 +343,7 @@ export default function GitHubContributions() {
         </div>
 
         {/* Main Dashboard Card */}
-        <div className="dark bg-[#151517] border border-white/10 rounded-2xl p-5 sm:p-8 md:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
+        <div className="dark bg-[#16171B] border border-white/[0.08] rounded-2xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
 
           {/* Profile Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 md:pb-8 mb-6 md:mb-8 border-b border-white/10">
@@ -385,11 +382,11 @@ export default function GitHubContributions() {
             {/* Year / Total Badge */}
             <Chip
               variant="subtle"
-              className="self-start sm:self-auto !rounded-full px-4 py-1.5 gap-2 border border-[#C8102E]/35 !bg-[#C8102E]/10 text-xs font-mono font-medium !text-[#C8102E]"
+              className="self-start sm:self-auto !rounded-full px-3.5 py-1.5 gap-2 border border-white/10 !bg-[#1D1E23] text-xs font-mono font-medium tabular-nums !text-neutral-200"
             >
-              <span className="w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#D8F999]" />
               <span>
-                {stats.year} · {stats.total.toLocaleString()} CONTRIBUTIONS
+                {stats.year} · {stats.total.toLocaleString()} contributions
               </span>
             </Chip>
           </div>
@@ -495,7 +492,7 @@ export default function GitHubContributions() {
                                   })
                                 }}
                                 onMouseLeave={() => setHoveredCell(null)}
-                                className={`w-[13px] h-[13px] rounded-[2px] cursor-pointer transition-all duration-150 hover:scale-125 hover:z-20 ${getCellColor(
+                                className={`w-[13px] h-[13px] rounded-[2px] cursor-pointer transition-[border-color,opacity] duration-150 hover:border-white/75 ${getCellColor(
                                   day.level
                                 )}`}
                               />
@@ -549,47 +546,47 @@ export default function GitHubContributions() {
           )}
 
           {/* Contribution Statistics Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 mt-8 border-t border-white/10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 mt-8 border-t border-white/[0.08]">
             {/* Total Contributions */}
             <div className="flex flex-col">
-              <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <PikaIcon icon={GitBranchIcon} size={14} className="text-[#C8102E]" />
-                TOTAL COMMITS
+              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
+                <PikaIcon icon={GitBranchIcon} size={14} className="text-neutral-500" />
+                Total commits
               </span>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
                 {loading ? "—" : stats.total.toLocaleString()}
               </span>
             </div>
 
             {/* Active Weeks */}
             <div className="flex flex-col">
-              <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <PikaIcon icon={CalendarIcon} size={14} className="text-[#C8102E]" />
-                ACTIVE WEEKS
+              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
+                <PikaIcon icon={CalendarIcon} size={14} className="text-neutral-500" />
+                Active weeks
               </span>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
                 {loading ? "—" : stats.activeWeeks}
               </span>
             </div>
 
             {/* Best Day */}
             <div className="flex flex-col">
-              <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <PikaIcon icon={TrophyIcon} size={14} className="text-[#C8102E]" />
-                BEST DAY
+              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
+                <PikaIcon icon={TrophyIcon} size={14} className="text-neutral-500" />
+                Best day
               </span>
-              <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight truncate">
+              <span className="text-xl sm:text-2xl md:text-[26px] font-semibold tabular-nums text-neutral-100 tracking-tight truncate">
                 {loading ? "—" : stats.bestDay}
               </span>
             </div>
 
             {/* Current Streak */}
             <div className="flex flex-col">
-              <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <PikaIcon icon={FireIcon} size={14} className="text-[#C8102E]" />
-                CURRENT STREAK
+              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
+                <PikaIcon icon={FireIcon} size={14} className="text-neutral-500" />
+                Current streak
               </span>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
                 {loading ? "—" : `${stats.currentStreak} ${stats.currentStreak === 1 ? "day" : "days"}`}
               </span>
             </div>

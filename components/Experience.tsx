@@ -470,10 +470,10 @@ export default function Experience() {
       <div className="max-w-[1360px] mx-auto px-6 md:px-12 lg:px-16 relative z-10">
         {/* 1. Section Introduction */}
         <header className="max-w-3xl mb-16 md:mb-24">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E5C158] shadow-[0_0_10px_rgba(229,193,88,0.8)]" />
-            <span className="text-[11px] font-mono font-semibold tracking-[0.26em] text-white/55 uppercase">
-              THE JOURNEY SO FAR
+          <div className="flex items-center gap-2.5 mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#E5C158]" />
+            <span className="text-xs font-mono font-medium tracking-[0.04em] text-neutral-400">
+              The journey so far
             </span>
           </div>
 
@@ -499,11 +499,11 @@ export default function Experience() {
           ref={desktopStageRef}
           className="hidden md:block relative w-full md:h-[700px] lg:h-[780px] xl:h-[820px]"
         >
-          {/* SVG Serpentine Path (GPU-friendly: crisp vector strokes + lightweight CSS drop-shadow) */}
+          {/* SVG Serpentine Path (GPU-friendly crisp vector strokes) */}
           <svg
             viewBox="0 0 1200 860"
             preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full overflow-visible pointer-events-none drop-shadow-[0_0_8px_rgba(234,234,234,0.28)]"
+            className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
             aria-hidden="true"
           >
             {/* Subtle unrevealed track */}
@@ -592,8 +592,8 @@ export default function Experience() {
                   className="group relative z-30 w-8 h-8 flex items-center justify-center cursor-pointer focus-visible:outline-none"
                   style={{ transform: "translate(-50%, -50%)" }}
                 >
-                  <span className="exp-node-halo absolute w-6 h-6 rounded-full transition-all duration-300" />
-                  <span className="exp-node-core relative rounded-full transition-all duration-300 group-hover:scale-125" />
+                  <span className="exp-node-halo absolute w-6 h-6 rounded-full transition-[transform,opacity,background-color] duration-300" />
+                  <span className="exp-node-core relative rounded-full transition-[transform,width,height,background-color] duration-300" />
                 </button>
 
                 {/* Thin Vertical Connector Stem extending up or down from node */}
@@ -619,21 +619,21 @@ export default function Experience() {
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   onClick={() => setSelectedIdx((prev) => (prev === idx ? null : idx))}
-                  className={`exp-copy absolute left-0 w-[250px] lg:w-[295px] xl:w-[320px] cursor-pointer select-none transition-all duration-500 ease-out will-change-transform ${
+                  className={`exp-copy absolute left-0 w-[256px] lg:w-[296px] xl:w-[320px] cursor-pointer select-none transition-[transform,opacity] duration-300 ease-out will-change-transform ${
                     isAbove
-                      ? "bottom-[62px] lg:bottom-[70px] flex flex-col justify-end"
-                      : "top-[62px] lg:top-[70px]"
+                      ? "bottom-[64px] lg:bottom-[72px] flex flex-col justify-end"
+                      : "top-[64px] lg:top-[72px]"
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-2 mb-1.5">
                     <span
-                      className={`text-xs lg:text-[13px] font-semibold tracking-tight transition-colors duration-300 ${
-                        isFocused ? "text-[#F5E6B8]" : "text-white"
+                      className={`text-xs lg:text-[13px] font-medium tabular-nums tracking-tight transition-colors duration-200 ${
+                        isFocused ? "text-[#F5E6B8]" : "text-neutral-200"
                       }`}
                     >
                       {item.period}
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">
+                    <span className="text-[11px] font-mono text-neutral-500">
                       {item.id} · {item.stage}
                     </span>
                   </div>
@@ -676,7 +676,7 @@ export default function Experience() {
           {/* Continuous Vertical Curved SVG Track aligned to measured card positions */}
           <svg
             viewBox={`0 0 64 ${mobileLayout.height}`}
-            className="absolute left-0 top-0 w-[64px] h-full overflow-visible pointer-events-none drop-shadow-[0_0_6px_rgba(234,234,234,0.28)]"
+            className="absolute left-0 top-0 w-[64px] h-full overflow-visible pointer-events-none"
             aria-hidden="true"
           >
             {/* Track background */}
@@ -768,17 +768,17 @@ export default function Experience() {
                   }}
                   data-reached={reducedMotion ? "true" : "false"}
                   onClick={() => setSelectedIdx((prev) => (prev === idx ? null : idx))}
-                  className="exp-mcard relative cursor-pointer transition-all duration-500 ease-out will-change-transform"
+                  className="exp-mcard relative cursor-pointer transition-[transform,opacity] duration-300 ease-out will-change-transform"
                 >
                   <div className="flex items-baseline justify-between gap-2 mb-1">
                     <span
-                      className={`text-xs font-semibold tracking-tight ${
-                        isFocused ? "text-[#F5E6B8]" : "text-white"
+                      className={`text-xs font-medium tabular-nums tracking-tight ${
+                        isFocused ? "text-[#F5E6B8]" : "text-neutral-200"
                       }`}
                     >
                       {item.period}
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">
+                    <span className="text-[11px] font-mono text-neutral-500">
                       {item.id} · {item.stage}
                     </span>
                   </div>

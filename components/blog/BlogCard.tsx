@@ -32,7 +32,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
       <article className="group">
         <Link
           href={`/blog/${post.slug}`}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/25 p-5 sm:p-7 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/20 p-5 sm:p-7 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
         >
           <div className="lg:col-span-6">
             <ArticleVisual
@@ -114,7 +114,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
     <article className="group h-full">
       <Link
         href={`/blog/${post.slug}`}
-        className="flex flex-col h-full rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/25 p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
+        className="flex flex-col h-full rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/20 p-4 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
       >
         <ArticleVisual kind={post.visualKind} accent={post.accent} variant="card" />
 

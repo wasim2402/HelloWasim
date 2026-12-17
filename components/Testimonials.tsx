@@ -97,9 +97,9 @@ export default function Testimonials() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-14 gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-              <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase font-mono">
+              <span className="text-xs font-medium tracking-[0.06em] text-neutral-400">
                 Testimonials
               </span>
             </div>
@@ -117,20 +117,22 @@ export default function Testimonials() {
             </h2>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             <button
+              type="button"
               onClick={prevPage}
-              className="btn-tactile w-12 h-12 rounded-full flex items-center justify-center hover:scale-105"
+              className="btn-tactile w-11 h-11 rounded-full flex items-center justify-center active:scale-[0.97] cursor-pointer"
               aria-label="Previous testimonials"
             >
-              <PikaIcon icon={ChevronLeftIcon} size={20} className="text-neutral-200" />
+              <PikaIcon icon={ChevronLeftIcon} size={18} className="text-neutral-200" />
             </button>
             <button
+              type="button"
               onClick={nextPage}
-              className="btn-tactile w-12 h-12 rounded-full flex items-center justify-center hover:scale-105"
+              className="btn-tactile w-11 h-11 rounded-full flex items-center justify-center active:scale-[0.97] cursor-pointer"
               aria-label="Next testimonials"
             >
-              <PikaIcon icon={ChevronRightIcon} size={20} className="text-neutral-200" />
+              <PikaIcon icon={ChevronRightIcon} size={18} className="text-neutral-200" />
             </button>
           </div>
         </div>
@@ -150,14 +152,14 @@ export default function Testimonials() {
                 {displayedTestimonials.map((testimonial, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#151517] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] rounded-2xl p-6 md:p-8 flex flex-col justify-between h-full min-h-[220px]"
+                    className="bg-[#16171B] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] rounded-2xl p-6 md:p-8 flex flex-col justify-between h-full min-h-[220px]"
                   >
-                    <p className="text-neutral-200 text-base md:text-lg leading-relaxed mb-6 md:mb-8 line-clamp-4">
+                    <p className="text-neutral-200 text-base md:text-lg leading-relaxed mb-6 md:mb-8">
                       {testimonial.quote}
                     </p>
 
-                    <div className="flex items-center gap-4 mt-auto">
-                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-neutral-800">
+                    <div className="flex items-center gap-3.5 mt-auto">
+                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-neutral-800 border border-white/10">
                         <Image
                           src={testimonial.image}
                           alt={testimonial.name}
@@ -167,8 +169,8 @@ export default function Testimonials() {
                         />
                       </div>
                       <div>
-                        <h4 className="text-white text-sm font-semibold">{testimonial.name}</h4>
-                        <p className="text-neutral-500 text-[11px] uppercase tracking-wider mt-0.5">{testimonial.role}</p>
+                        <h4 className="text-neutral-100 text-sm font-medium">{testimonial.name}</h4>
+                        <p className="text-neutral-400 text-xs mt-0.5">{testimonial.role}</p>
                       </div>
                     </div>
                   </div>

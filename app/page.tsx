@@ -6,6 +6,7 @@ import Hero from "@/components/Hero"
 import About from "@/components/About"
 import WhatIDo from "@/components/WhatIDo"
 import Skills from "@/components/Skills"
+import CurrentlyExploring from "@/components/CurrentlyExploring"
 import Projects from "@/components/Projects"
 import GitHubContributions from "@/components/GitHubContributions"
 import Testimonials from "@/components/Testimonials"
@@ -42,6 +43,7 @@ export default function Home() {
             <Experience />
             <WhatIDo />
             <Skills />
+            <CurrentlyExploring />
             <GitHubContributions />
             <Projects />
             <Testimonials />
