@@ -29,7 +29,7 @@ export default function About() {
           {/* Middle Column: Two-tone editorial lead + supporting bio */}
           <div className="md:col-span-6 flex flex-col">
             <TwoToneLead
-              primary="I'm a Founding Engineer at Napplied based in India."
+              primary="I'm a Founding Engineer at Napplied based in Bangalore, IN."
               secondary="I build AI-powered web experiences combining modern frontend architecture, intuitive interfaces, and scalable systems."
               className="mb-8"
             />
