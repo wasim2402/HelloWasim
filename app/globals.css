@@ -7,16 +7,21 @@
   }
 
   body {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .dark body {
+    background-color: #0b0b0c;
+    color: #f4f4f5;
+  }
+
   html {
-    scroll-behavior: smooth;
     overflow-x: clip;
   }
 }
@@ -301,12 +306,12 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
-/* Force light-canvas tokens for Hero transitions-ui-generation overlays */
+/* Light-canvas tokens for transitions-ui-generation overlays */
 body .t-gen {
   --gen-line: #8f8f8f;
   --gen-strong: #444444;
-  --gen-ink: rgba(13, 13, 13, 0.32);
-  --gen-surface: #f7f7f7;
+  --gen-ink: rgba(17, 17, 17, 0.32);
+  --gen-surface: #ffffff;
   --gen-text: #111111;
   --gen-muted: #666666;
 }
@@ -314,10 +319,28 @@ body .t-gen {
 body .t-tig {
   --tig-line: #8f8f8f;
   --tig-strong: #444444;
-  --tig-ink: rgba(13, 13, 13, 0.48);
-  --tig-surface: #f7f7f7;
+  --tig-ink: rgba(17, 17, 17, 0.5);
+  --tig-surface: #ffffff;
   --tig-text: #111111;
   --tig-muted: #666666;
+}
+
+.dark body .t-gen {
+  --gen-line: #6b7280;
+  --gen-strong: #e5e7eb;
+  --gen-ink: rgba(255, 255, 255, 0.24);
+  --gen-surface: #0b0b0c;
+  --gen-text: #f4f4f5;
+  --gen-muted: #a1a1aa;
+}
+
+.dark body .t-tig {
+  --tig-line: #6b7280;
+  --tig-strong: #f4f4f5;
+  --tig-ink: rgba(255, 255, 255, 0.36);
+  --tig-surface: #0b0b0c;
+  --tig-text: #f4f4f5;
+  --tig-muted: #a1a1aa;
 }
 
 [data-portrait-card] .t-tig-canvas {

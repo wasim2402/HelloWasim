@@ -1,30 +1,20 @@
-import { Archivo } from "next/font/google"
-import { Playfair_Display, Instrument_Serif } from "next/font/google"
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800']
-})
-
 export default function Certificates() {
   return (
-    <section className="bg-[#050505] text-white py-24 md:py-32 px-6 md:px-12 lg:px-16 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto">
+    <section className="bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-white py-20 md:py-28 px-5 sm:px-8 md:px-12 overflow-hidden">
+      <div className="max-w-6xl mx-auto">
 
         {/* Header Section */}
-        <div className="mb-20">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#C8102E]"></span>
-            <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase">
-              Certifications
-            </span>
+        <div className="mb-16">
+          <div className="flex items-center gap-2 text-[#111111] dark:text-[#F4F4F5] font-medium text-base md:text-lg mb-6">
+            <span className="font-light text-xl leading-none">+</span>
+            <span>Certifications</span>
           </div>
 
           <h2 className="flex flex-col">
-            <span className={`text-5xl md:text-7xl lg:text-[80px] font-bold leading-[0.9] tracking-tight text-white uppercase ${archivo.className}`}>
-              PROFESSIONAL
+            <span className="text-4xl md:text-6xl font-semibold leading-[0.95] tracking-tight text-[#111111] dark:text-white">
+              Professional
             </span>
-            <span className="text-6xl md:text-8xl lg:text-[90px] text-neutral-400 font-serif italic" style={{ fontFamily: 'var(--font-instrument), serif' }}>
+            <span className="text-4xl md:text-6xl text-[#737373] dark:text-neutral-400 font-normal">
               milestones
             </span>
           </h2>
@@ -68,8 +58,8 @@ export default function Certificates() {
 
             {/* Below Cert Text */}
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-mono tracking-widest text-[#a09e8a] uppercase">JPMORGAN CHASE & CO.</span>
-              <h3 className={`text-xl text-white ${archivo.className}`}>Software Engineering Virtual Experience</h3>
+              <span className="text-xs text-[#737373] dark:text-neutral-400">JPMorgan Chase &amp; Co.</span>
+              <h3 className="text-xl font-medium text-[#111111] dark:text-white">Software Engineering Virtual Experience</h3>
             </div>
           </div>
 
@@ -119,8 +109,8 @@ export default function Certificates() {
 
             {/* Below Cert Text */}
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-mono tracking-widest text-[#a09e8a] uppercase">ORACLE</span>
-              <h3 className={`text-xl text-white ${archivo.className}`}>Oracle Certified Professional</h3>
+              <span className="text-xs text-[#737373] dark:text-neutral-400">Oracle</span>
+              <h3 className="text-xl font-medium text-[#111111] dark:text-white">Oracle Certified Professional</h3>
             </div>
           </div>
 
@@ -171,8 +161,8 @@ export default function Certificates() {
 
             {/* Below Cert Text */}
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-mono tracking-widest text-[#a09e8a] uppercase">LETSUPGRADE</span>
-              <h3 className={`text-xl text-white ${archivo.className}`}>Vibe Coding</h3>
+              <span className="text-xs text-[#737373] dark:text-neutral-400">LetsUpgrade</span>
+              <h3 className="text-xl font-medium text-[#111111] dark:text-white">Vibe Coding</h3>
             </div>
           </div>
 

@@ -4,15 +4,19 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { PikaIcon } from "@pikaicons/react"
 import {
+  MoonIcon,
   MultipleCrossCancelIcon,
+  SunIcon,
   ThreeDotsMenuHorizontalIcon,
 } from "@pikaicons/core-free"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { useTheme } from "./ThemeProvider"
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+  const { theme, toggleTheme } = useTheme()
 
   const navItems = [
     { name: "About", href: pathname === "/" ? "#about" : "/#about" },
@@ -55,9 +59,9 @@ export default function Navbar() {
       <motion.div
         layout
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-[#111111] border border-white/10 rounded-2xl p-2 flex flex-col w-[calc(100vw-2rem)] max-w-[296px] md:max-w-[320px] md:w-[320px] overflow-hidden"
+        className="bg-[#111111] border border-black/15 dark:border-white/12 rounded-2xl p-2 flex flex-col w-[calc(100vw-2rem)] max-w-[312px] md:max-w-[340px] md:w-[340px] overflow-hidden"
       >
-        {/* Top Row: Logo & Button */}
+        {/* Top Row: Logo, Theme Toggle & Menu Button */}
         <div className="flex items-center justify-between pl-4">
           <a
             href="#hero"
@@ -69,19 +73,42 @@ export default function Navbar() {
             </div>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="btn-tactile-light w-[44px] h-[36px] md:w-[48px] md:h-[40px] rounded-xl flex items-center justify-center text-[#111111] cursor-pointer active:scale-[0.97]"
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileMenuOpen}
-          >
-            {isMobileMenuOpen ? (
-              <PikaIcon icon={MultipleCrossCancelIcon} size={16} />
-            ) : (
-              <PikaIcon icon={ThreeDotsMenuHorizontalIcon} size={18} />
-            )}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-[36px] h-[36px] md:w-[40px] md:h-[40px] flex items-center justify-center text-neutral-300 hover:text-white transition-colors cursor-pointer active:scale-[0.95] overflow-hidden"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center"
+                >
+                  <PikaIcon icon={theme === "dark" ? SunIcon : MoonIcon} size={16} />
+                </motion.span>
+              </AnimatePresence>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="btn-tactile-light w-[44px] h-[36px] md:w-[48px] md:h-[40px] rounded-xl flex items-center justify-center text-[#111111] cursor-pointer active:scale-[0.97]"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? (
+                <PikaIcon icon={MultipleCrossCancelIcon} size={16} />
+              ) : (
+                <PikaIcon icon={ThreeDotsMenuHorizontalIcon} size={18} />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Expanded Nav Links */}

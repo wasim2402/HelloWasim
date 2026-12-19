@@ -47,10 +47,10 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                     onComplete?.()
                 }
             }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0B0B0C] overflow-hidden"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-[#0B0B0C] overflow-hidden"
         >
             <motion.p
-                className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#F4F4F5] text-center px-4"
+                className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#111111] dark:text-[#F4F4F5] text-center px-4"
                 animate={{
                     opacity: isShutterUp ? 0 : 1,
                     y: isShutterUp ? -20 : 0,

@@ -3,7 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Timeline } from "@/components/Timeline";
-import { ThemeProvider, useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import Link from "next/link";
 import { PikaIcon } from "@pikaicons/react";
 import { ArrowLeftIcon } from "@pikaicons/core-free";
@@ -91,13 +91,12 @@ export default function AboutPage() {
         },
     ];
     return (
-        <ThemeProvider>
-            <div className="min-h-screen bg-black text-white overflow-x-hidden">
+        <div className="min-h-screen bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-white overflow-x-hidden transition-colors duration-300">
                 <Navbar />
-                <div className="pt-28 md:pt-32 px-4 md:px-10 max-w-7xl mx-auto">
+                <div className="pt-28 md:pt-32 px-4 md:px-10 max-w-6xl mx-auto">
                     <BackButton />
                     <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center text-center md:text-left mb-12">
-                        <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white/10">
+                        <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-black/10 dark:border-white/10">
                             <Image
                                 src="/profile.jpg"
                                 alt="Profile"
@@ -107,8 +106,8 @@ export default function AboutPage() {
                             />
                         </div>
                         <div>
-                            <h1 className="text-4xl font-bold mb-2 text-white">About Me</h1>
-                            <p className="text-neutral-400 max-w-xl">
+                            <h1 className="text-4xl font-semibold mb-2 text-[#111111] dark:text-white">About Me</h1>
+                            <p className="text-[#737373] dark:text-neutral-400 max-w-xl">
                                 I am a passionate developer who loves to build things for the web.
                                 Here is a glimpse into my journey so far.
                             </p>
@@ -127,8 +126,7 @@ export default function AboutPage() {
                         </motion.button>
                     </Link>
                 </div>
-                <Footer />
-            </div>
-        </ThemeProvider>
+            <Footer />
+        </div>
     );
 }

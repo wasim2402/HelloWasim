@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import { Archivo } from "next/font/google"
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion"
 import { PikaIcon } from "@pikaicons/react"
 import {
@@ -37,11 +36,6 @@ import { ArticleVisual } from "./ArticleVisual"
 import { ArticleDiagram } from "./ArticleDiagram"
 import { InteractiveArticleVisual } from "./InteractiveArticleVisual"
 import { BlogCard } from "./BlogCard"
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-})
 
 interface ArticleReaderProps {
   post: BlogPost
@@ -169,7 +163,7 @@ export function ArticleReader({
           "--color-accent-600": accentHex,
         } as React.CSSProperties
       }
-      className="dark [--color-separator-border:#292929] [--color-border-button-default:#292929] [--color-border-button-group:#292929] [--color-background-primary-default:#151515] [--color-background-primary-hover:#1C1C1C] [--color-background-secondary-default:#111113] [--color-background-tertiary-default:#1C1C1C] [--color-segmented-control-background:#111113] [--color-segmented-control-selected-background:#1C1C1C] [--color-text-primary:#F5F5F5] [--color-text-secondary:#A1A1A1] min-h-screen bg-[#050505] text-[#F5F5F5] relative overflow-x-clip selection:bg-[#55D6D0] selection:text-[#050505]"
+      className="min-h-screen bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F5F5F5] relative overflow-x-clip transition-colors duration-300 selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111]"
     >
 
       {/* Reading Progress Bar */}
@@ -181,7 +175,7 @@ export function ArticleReader({
         />
       )}
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 md:px-12 pt-8 sm:pt-12 pb-24">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 md:px-12 pt-8 sm:pt-12 pb-24">
         {/* Top Navigation + Board UI Breadcrumb */}
         <header className="flex flex-wrap items-center justify-between gap-4 pb-6">
           <Breadcrumb className="w-auto">
@@ -192,7 +186,7 @@ export function ArticleReader({
 
           <Link
             href="/blogs"
-            className="btn-tactile inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#F5F5F5]"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 border border-black/10 text-xs font-medium text-[#111111] dark:bg-[#151515] dark:hover:bg-[#1C1C1C] dark:border-[#292929] dark:text-[#F5F5F5] transition-colors"
           >
             <PikaIcon icon={ArrowLeftIcon} size={14} />
             All Articles
@@ -201,7 +195,7 @@ export function ArticleReader({
 
         <Divider />
 
-        {/* Article Hero Header — rendered visible immediately on SSR */}
+        {/* Article Hero Header */}
         <div className="pt-10 md:pt-12 pb-10 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <Chip
@@ -209,43 +203,41 @@ export function ArticleReader({
               color={
                 post.accentTone === "lime" ? "lime" : accentMeta.chipColor
               }
-              className="font-mono text-[11px] uppercase tracking-[0.15em] px-2.5 py-1 border border-white/10"
+              className="text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 border border-black/10 dark:border-white/10"
             >
               {post.category}
             </Chip>
-            <Counter color="neutral" className="font-mono text-[11px]">
+            <Counter color="neutral" className="text-[11px]">
               {post.number}
             </Counter>
           </div>
 
-          <h1
-            className={`text-3xl sm:text-5xl md:text-[56px] font-bold tracking-tight leading-[1.04] text-[#F5F5F5] max-w-4xl ${archivo.className}`}
-          >
+          <h1 className="text-3xl sm:text-5xl md:text-[52px] font-semibold tracking-tight leading-[1.06] text-[#111111] dark:text-[#F5F5F5] max-w-4xl">
             {post.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#A1A1A1] leading-relaxed max-w-3xl font-manrope">
+          <p className="text-lg sm:text-xl text-[#737373] dark:text-[#A1A1A1] leading-relaxed max-w-3xl">
             {post.subtitle}
           </p>
 
-          {/* Author & Metadata Strip with Board UI Avatar + StatusDot + ButtonGroup */}
+          {/* Author & Metadata Strip */}
           <div className="pt-3 flex flex-wrap items-center justify-between gap-6">
             <div className="flex items-center gap-3.5">
               <Avatar
                 size="lg"
                 src={post.author.avatar}
                 alt={post.author.name}
-                className="border border-[#292929]"
+                className="border border-black/10 dark:border-[#292929]"
               />
               <div>
-                <div className="text-sm font-semibold text-[#F5F5F5]">
+                <div className="text-sm font-semibold text-[#111111] dark:text-[#F5F5F5]">
                   {post.author.name}
                 </div>
-                <div className="text-xs text-[#A1A1A1]">{post.author.role}</div>
+                <div className="text-xs text-[#737373] dark:text-[#A1A1A1]">{post.author.role}</div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-[#A1A1A1]">
+            <div className="flex flex-wrap items-center gap-5 text-xs text-[#737373] dark:text-[#A1A1A1]">
               <span className="inline-flex items-center gap-2">
                 <StatusDot color="green" halo={false} />
                 {post.date}
@@ -354,7 +346,7 @@ export function ArticleReader({
             {/* Compact Author Profile Card */}
             <section
               aria-label="About the author"
-              className="mt-8 rounded-2xl bg-[#151515] border border-[#292929] p-6 space-y-4"
+              className="mt-8 rounded-2xl bg-[#FAFAFA] dark:bg-[#151515] border border-black/[0.08] dark:border-[#292929] p-6 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -362,13 +354,13 @@ export function ArticleReader({
                     size="lg"
                     src={post.author.avatar}
                     alt={post.author.name}
-                    className="border border-[#292929]"
+                    className="border border-black/10 dark:border-[#292929]"
                   />
                   <div>
-                    <div className="text-base font-semibold text-[#F5F5F5]">
+                    <div className="text-base font-semibold text-[#111111] dark:text-[#F5F5F5]">
                       {post.author.name}
                     </div>
-                    <div className="text-xs font-mono text-[#A1A1A1]">
+                    <div className="text-xs text-[#737373] dark:text-[#A1A1A1]">
                       Software Engineer &middot; Frontend Engineering &middot; AI-Powered Product Development
                     </div>
                   </div>
@@ -380,7 +372,7 @@ export function ArticleReader({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Wasim Aktar GitHub"
-                    className="w-9 h-9 rounded-xl bg-[#1C1C1C] hover:bg-[#242429] border border-[#292929] flex items-center justify-center text-[#D4D4D8] hover:text-white transition-colors"
+                    className="w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1C] hover:bg-neutral-100 dark:hover:bg-[#242429] border border-black/10 dark:border-[#292929] flex items-center justify-center text-[#525252] hover:text-[#111111] dark:text-[#D4D4D8] dark:hover:text-white transition-colors"
                   >
                     <PikaIcon icon={GithubIcon} size={16} />
                   </a>
@@ -389,13 +381,13 @@ export function ArticleReader({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Wasim Aktar LinkedIn"
-                    className="w-9 h-9 rounded-xl bg-[#1C1C1C] hover:bg-[#242429] border border-[#292929] flex items-center justify-center text-[#D4D4D8] hover:text-white transition-colors"
+                    className="w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1C] hover:bg-neutral-100 dark:hover:bg-[#242429] border border-black/10 dark:border-[#292929] flex items-center justify-center text-[#525252] hover:text-[#111111] dark:text-[#D4D4D8] dark:hover:text-white transition-colors"
                   >
                     <PikaIcon icon={LinkedinIcon} size={16} />
                   </a>
                   <Link
                     href="/"
-                    className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-[#1C1C1C] hover:bg-[#242429] border border-[#292929] text-xs font-semibold text-[#F5F5F5] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white dark:bg-[#1C1C1C] hover:bg-neutral-100 dark:hover:bg-[#242429] border border-black/10 dark:border-[#292929] text-xs font-medium text-[#111111] dark:text-[#F5F5F5] transition-colors"
                   >
                     Portfolio
                     <PikaIcon icon={ExternalLinkSquareIcon} size={13} />
@@ -405,7 +397,7 @@ export function ArticleReader({
 
               <Divider />
 
-              <p className="text-sm text-[#A1A1A1] leading-relaxed">
+              <p className="text-sm text-[#737373] dark:text-[#A1A1A1] leading-relaxed">
                 Building thoughtful web interfaces and intelligent products using Next.js, React, TypeScript, and exploring Agentic AI workflows.
               </p>
             </section>
@@ -414,9 +406,9 @@ export function ArticleReader({
           {/* Sticky Sidebar: Table of Contents & Share */}
           <aside className="lg:col-span-4 lg:sticky lg:top-10 space-y-6">
             {headings.length > 0 && (
-              <div className="rounded-2xl bg-[#151515] border border-[#292929] p-5 space-y-4">
+              <div className="rounded-2xl bg-[#FAFAFA] dark:bg-[#151515] border border-black/[0.08] dark:border-[#292929] p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#A1A1A1]">
+                  <span className="text-xs font-medium text-[#737373] dark:text-[#A1A1A1]">
                     Contents
                   </span>
                   <StatusDot color="green" halo />
@@ -433,8 +425,8 @@ export function ArticleReader({
                           h.type === "subheading" ? "ml-2 text-xs" : ""
                         } ${
                           isActive
-                            ? "text-[#F5F5F5] font-medium"
-                            : "text-[#A1A1A1] hover:text-[#F5F5F5] border-transparent"
+                            ? "text-[#111111] dark:text-[#F5F5F5] font-medium"
+                            : "text-[#737373] dark:text-[#A1A1A1] hover:text-[#111111] dark:hover:text-[#F5F5F5] border-transparent"
                         }`}
                         style={{
                           borderColor: isActive ? post.accent : "transparent",
@@ -448,11 +440,11 @@ export function ArticleReader({
               </div>
             )}
 
-            <div className="rounded-2xl bg-[#151515] border border-[#292929] p-5 space-y-3">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#A1A1A1]">
+            <div className="rounded-2xl bg-[#FAFAFA] dark:bg-[#151515] border border-black/[0.08] dark:border-[#292929] p-5 space-y-3">
+              <p className="text-xs font-medium text-[#737373] dark:text-[#A1A1A1]">
                 Share Essay
               </p>
-              <p className="text-xs text-[#A1A1A1] leading-relaxed">
+              <p className="text-xs text-[#737373] dark:text-[#A1A1A1] leading-relaxed">
                 Found something useful? Copy the direct canonical URL below.
               </p>
               <ButtonGroup size="small" className="w-full">
@@ -478,7 +470,7 @@ export function ArticleReader({
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-mono text-[#A1A1A1] hover:text-[#F5F5F5] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-xs text-[#737373] hover:text-[#111111] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
               >
                 <PikaIcon icon={ArrowUpIcon} size={12} />
                 Back to top
@@ -498,9 +490,9 @@ export function ArticleReader({
               {previous ? (
                 <Link
                   href={`/blog/${previous.slug}`}
-                  className="group rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/25 p-5 transition-all"
+                  className="group rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 dark:bg-[#151515] dark:hover:bg-[#1C1C1C] border border-black/[0.08] dark:border-[#292929] p-5 transition-colors"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-[#A1A1A1] mb-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A1A1A1] mb-2">
                     <PikaIcon
                       icon={ArrowLeftIcon}
                       size={12}
@@ -508,9 +500,7 @@ export function ArticleReader({
                     />
                     Previous
                   </span>
-                  <div
-                    className={`text-lg font-semibold text-[#F5F5F5] ${archivo.className}`}
-                  >
+                  <div className="text-lg font-medium text-[#111111] dark:text-[#F5F5F5]">
                     {previous.title}
                   </div>
                 </Link>
@@ -521,9 +511,9 @@ export function ArticleReader({
               {next && (
                 <Link
                   href={`/blog/${next.slug}`}
-                  className="group rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/25 p-5 transition-all md:text-right"
+                  className="group rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 dark:bg-[#151515] dark:hover:bg-[#1C1C1C] border border-black/[0.08] dark:border-[#292929] p-5 transition-colors md:text-right"
                 >
-                  <span className="inline-flex items-center justify-end gap-1.5 text-[11px] font-mono uppercase tracking-widest text-[#A1A1A1] mb-2">
+                  <span className="inline-flex items-center justify-end gap-1.5 text-xs text-[#737373] dark:text-[#A1A1A1] mb-2">
                     Next
                     <PikaIcon
                       icon={ArrowRightIcon}
@@ -531,9 +521,7 @@ export function ArticleReader({
                       className="group-hover:translate-x-0.5 transition-transform"
                     />
                   </span>
-                  <div
-                    className={`text-lg font-semibold text-[#F5F5F5] ${archivo.className}`}
-                  >
+                  <div className="text-lg font-medium text-[#111111] dark:text-[#F5F5F5]">
                     {next.title}
                   </div>
                 </Link>
@@ -548,12 +536,10 @@ export function ArticleReader({
             <Divider />
             <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
               <div>
-                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#A1A1A1] mb-2">
+                <p className="text-xs text-[#737373] dark:text-[#A1A1A1] mb-2">
                   Continue Reading
                 </p>
-                <h2
-                  className={`text-2xl sm:text-3xl font-bold text-[#F5F5F5] ${archivo.className}`}
-                >
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
                   Related Essays
                 </h2>
               </div>
@@ -593,7 +579,7 @@ function ArticleBlock({
     return (
       <h2
         id={block.id}
-        className={`scroll-mt-12 pt-6 text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F5F5] ${archivo.className}`}
+        className="scroll-mt-12 pt-6 text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5]"
       >
         {block.text}
       </h2>
@@ -604,7 +590,7 @@ function ArticleBlock({
     return (
       <h3
         id={block.id}
-        className={`scroll-mt-12 pt-4 text-xl font-semibold tracking-tight text-[#F5F5F5] ${archivo.className}`}
+        className="scroll-mt-12 pt-4 text-xl font-medium tracking-tight text-[#111111] dark:text-[#F5F5F5]"
       >
         {block.text}
       </h3>
@@ -616,14 +602,14 @@ function ArticleBlock({
       <p
         className={`text-base sm:text-[17px] leading-[1.78] ${
           block.bold
-            ? "font-semibold text-[#F5F5F5]"
+            ? "font-semibold text-[#111111] dark:text-[#F5F5F5]"
             : block.italic
-              ? "italic text-[#A1A1A1]"
-              : "text-[#D4D4D8]"
+              ? "italic text-[#737373] dark:text-[#A1A1A1]"
+              : "text-[#3F3F46] dark:text-[#D4D4D8]"
         }`}
       >
         {block.strongPrefix && (
-          <strong className="font-semibold text-[#F5F5F5] mr-1.5">
+          <strong className="font-semibold text-[#111111] dark:text-[#F5F5F5] mr-1.5">
             {block.strongPrefix}
           </strong>
         )}
@@ -635,12 +621,12 @@ function ArticleBlock({
   if (block.type === "quote") {
     return (
       <blockquote
-        className="my-8 border-l-2 pl-5 sm:pl-6 py-1 italic text-lg sm:text-xl leading-relaxed text-[#F5F5F5]"
+        className="my-8 border-l-2 pl-5 sm:pl-6 py-1 italic text-lg sm:text-xl leading-relaxed text-[#111111] dark:text-[#F5F5F5]"
         style={{ borderColor: accent }}
       >
         &ldquo;{block.text}&rdquo;
         {block.attribution && (
-          <footer className="mt-2 not-italic text-xs font-mono text-[#A1A1A1]">
+          <footer className="mt-2 not-italic text-xs text-[#737373] dark:text-[#A1A1A1]">
             — {block.attribution}
           </footer>
         )}
@@ -651,19 +637,19 @@ function ArticleBlock({
   if (block.type === "callout") {
     const toneColor =
       block.tone === "lime"
-        ? "#B5E853"
+        ? "#65a30d"
         : block.tone === "teal"
-          ? "#55D6D0"
+          ? "#0d9488"
           : accent
     return (
-      <aside className="my-8 rounded-2xl bg-[#151515] border border-[#292929] p-5 sm:p-6 space-y-2">
+      <aside className="my-8 rounded-2xl bg-[#FAFAFA] dark:bg-[#151515] border border-black/[0.08] dark:border-[#292929] p-5 sm:p-6 space-y-2">
         <div
-          className="text-xs font-mono uppercase tracking-[0.18em] font-semibold"
+          className="text-xs font-semibold"
           style={{ color: toneColor }}
         >
           {block.title}
         </div>
-        <p className="text-sm sm:text-base leading-relaxed text-[#E5E5E5]">
+        <p className="text-sm sm:text-base leading-relaxed text-[#3F3F46] dark:text-[#E5E5E5]">
           {block.text}
         </p>
       </aside>
@@ -673,9 +659,9 @@ function ArticleBlock({
   if (block.type === "list") {
     const ListTag = block.ordered ? "ol" : "ul"
     return (
-      <div className="my-6 rounded-2xl bg-[#111113] border border-[#292929] p-5 sm:p-6 space-y-3">
+      <div className="my-6 rounded-2xl bg-[#FAFAFA] dark:bg-[#111113] border border-black/[0.08] dark:border-[#292929] p-5 sm:p-6 space-y-3">
         {block.title && (
-          <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#A1A1A1]">
+          <div className="text-xs font-medium text-[#737373] dark:text-[#A1A1A1]">
             {block.title}
           </div>
         )}
@@ -683,11 +669,11 @@ function ArticleBlock({
           {block.items.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 text-sm sm:text-base text-[#D4D4D8] leading-relaxed"
+              className="flex items-start gap-3 text-sm sm:text-base text-[#3F3F46] dark:text-[#D4D4D8] leading-relaxed"
             >
               {block.ordered ? (
                 <span
-                  className="text-xs font-mono font-semibold mt-1 shrink-0 min-w-[20px]"
+                  className="text-xs font-semibold mt-1 shrink-0 min-w-[20px] tabular-nums"
                   style={{ color: accent }}
                 >
                   {String(idx + 1).padStart(2, "0")}.
@@ -703,7 +689,7 @@ function ArticleBlock({
                   item
                 ) : (
                   <>
-                    <strong className="font-semibold text-[#F5F5F5] mr-1.5">
+                    <strong className="font-semibold text-[#111111] dark:text-[#F5F5F5] mr-1.5">
                       {item.label}
                     </strong>
                     {item.text}
@@ -719,33 +705,35 @@ function ArticleBlock({
 
   if (block.type === "table") {
     return (
-      <figure className="my-8 rounded-2xl overflow-hidden bg-[#111113] border border-[#292929]">
+      <figure className="my-8 rounded-2xl overflow-hidden bg-[#FAFAFA] dark:bg-[#111113] border border-black/[0.08] dark:border-[#292929]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm sm:text-[15px]">
             <thead>
-              <tr className="bg-[#16161B] border-b border-[#292929]">
+              <tr className="bg-neutral-100 dark:bg-[#16161B] border-b border-black/[0.08] dark:border-[#292929]">
                 {block.headers.map((header) => (
                   <th
                     key={header}
                     scope="col"
-                    className="px-5 py-3.5 text-xs font-mono uppercase tracking-[0.15em] text-[#F5F5F5] font-semibold"
+                    className="px-5 py-3.5 text-xs font-semibold text-[#111111] dark:text-[#F5F5F5]"
                   >
                     {header}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#222228]">
+            <tbody className="divide-y divide-black/[0.06] dark:divide-[#222228]">
               {block.rows.map((row, rowIdx) => (
                 <tr
                   key={rowIdx}
-                  className="hover:bg-[#17171C] transition-colors"
+                  className="hover:bg-black/[0.02] dark:hover:bg-[#17171C] transition-colors"
                 >
                   {row.map((cell, cellIdx) => (
                     <td
                       key={cellIdx}
                       className={`px-5 py-3.5 ${
-                        cellIdx === 0 ? "text-[#A1A1A1]" : "text-[#F5F5F5] font-medium"
+                        cellIdx === 0
+                          ? "text-[#737373] dark:text-[#A1A1A1]"
+                          : "text-[#111111] dark:text-[#F5F5F5] font-medium"
                       }`}
                     >
                       {cell}
@@ -757,7 +745,7 @@ function ArticleBlock({
           </table>
         </div>
         {block.caption && (
-          <figcaption className="px-5 py-3 border-t border-[#222228] text-xs font-mono text-[#888]">
+          <figcaption className="px-5 py-3 border-t border-black/[0.06] dark:border-[#222228] text-xs text-[#737373] dark:text-[#888]">
             {block.caption}
           </figcaption>
         )}

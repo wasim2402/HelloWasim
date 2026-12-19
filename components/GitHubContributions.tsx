@@ -13,7 +13,7 @@ import {
   TrophyIcon,
 } from "@pikaicons/core-free"
 import { Focusable } from "react-aria-components"
-import { RoughAnnotate } from "./ui/RoughAnnotate"
+import { SectionLabel, TwoToneLead } from "./ui/SectionHeader"
 import { Skeleton, SkeletonText } from "./base/skeleton/skeleton"
 import { Chip } from "./base/badges/chip"
 import { Button, ButtonLink } from "./base/buttons/button"
@@ -46,11 +46,11 @@ interface ApiResponse {
 }
 
 const LEVEL_COLORS = [
-  "bg-[#181818] border border-white/[0.04]",
-  "bg-[#D8F999]/25 border border-[#D8F999]/20",
-  "bg-[#D8F999]/50 border border-[#D8F999]/40",
-  "bg-[#D8F999]/75 border border-[#D8F999]/60",
-  "bg-[#D8F999] border border-white/50",
+  "bg-neutral-200/75 border border-black/[0.04] dark:bg-[#1C1D22] dark:border-white/[0.04]",
+  "bg-[#2B4D27]/65 border border-[#3B6B35]/40 dark:bg-[#234020] dark:border-[#34612F]/40",
+  "bg-[#3D7237]/80 border border-[#4D8E45]/50 dark:bg-[#356330] dark:border-[#4A8A43]/50",
+  "bg-[#52964A]/90 border border-[#62AE59]/60 dark:bg-[#4C8A44] dark:border-[#63AB5A]/60",
+  "bg-[#69B160] border border-[#52964A] dark:bg-[#65AA5C] dark:border-[#85C77C]/60",
 ] as const
 
 export default function GitHubContributions() {
@@ -272,169 +272,151 @@ export default function GitHubContributions() {
   return (
     <section
       id="github-contributions"
-      className="py-20 md:py-32 bg-[#111111] text-white relative border-t border-white/10 overflow-hidden"
+      className="py-20 md:py-28 bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F4F4F5] relative border-t border-black/[0.08] dark:border-white/[0.08] overflow-hidden transition-colors duration-300"
     >
-      <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16 relative z-10">
-        {/* Section Header */}
-        <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-              <span className="text-xs font-mono font-medium tracking-[0.04em] text-neutral-400">
-                GitHub activity · Live sync
-              </span>
-            </div>
-            <h2
-              className="font-bebas text-[2.15rem] sm:text-[2.85rem] md:text-[3.4rem] lg:text-[58px] tracking-[0.025em] uppercase leading-[0.95] text-white"
-            >
-              GITHUB{" "}
-              <RoughAnnotate
-                type="underline"
-                color="#C8102E"
-                strokeWidth={4}
-                padding={4}
-                delay={200}
-              >
-                CONTRIBUTIONS
-              </RoughAnnotate>
-            </h2>
+      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 md:px-12 relative z-10">
+        {/* Section Header: + GitHub (Left 1/4) + Two-Tone Lead & Actions (Right 3/4) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start mb-10 md:mb-12">
+          <div className="md:col-span-3 pt-1">
+            <SectionLabel title="GitHub" subtitle="Contribution activity" />
           </div>
 
-          <div className="flex items-center gap-3">
-            <TooltipTrigger delay={150}>
-              <Focusable>
-                <Button
-                  variant="secondary"
-                  onClick={() => fetchData(true)}
-                  disabled={loading || isRefreshing}
-                  aria-label="Fetch latest live commits from GitHub"
-                  className="btn-tactile !h-auto inline-flex items-center gap-2 px-4 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs disabled:opacity-50"
-                >
-                  <PikaIcon
-                    icon={RefreshIcon}
-                    size={14}
-                    className={`transition-transform duration-500 ${
-                      isRefreshing ? "animate-spin text-[#C8102E]" : ""
-                    }`}
-                  />
-                  <span className="hidden sm:inline">
-                    {isRefreshing ? "Syncing..." : "Sync"}
-                  </span>
-                </Button>
-              </Focusable>
-              <Tooltip className="dark">Sync latest GitHub commits</Tooltip>
-            </TooltipTrigger>
+          <div className="md:col-span-9 flex flex-col gap-6">
+            <TwoToneLead
+              primary="Live commit history fetched directly from GitHub."
+              secondary="Tracking daily engineering output, streaks, and active build cycles."
+              className="max-w-3xl"
+            />
 
-            <ButtonLink
-              variant="secondary"
-              href="https://github.com/wasim2402"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-tactile !h-auto inline-flex items-center gap-2 px-5 py-2.5 !rounded-xl text-neutral-200 hover:text-white font-mono text-xs w-fit group"
-            >
-              <span>View Profile</span>
-              <PikaIcon
-                icon={ExternalLinkSquareIcon}
-                size={14}
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </ButtonLink>
-          </div>
-        </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <TooltipTrigger delay={150}>
+                <Focusable>
+                  <Button
+                    variant="secondary"
+                    onClick={() => fetchData(true)}
+                    disabled={loading || isRefreshing}
+                    aria-label="Fetch latest live commits from GitHub"
+                    className="!h-auto inline-flex items-center gap-2 px-4 py-2 !rounded-xl bg-[#FAFAFA] hover:bg-neutral-100 border border-black/10 text-[#111111] dark:bg-[#16171B] dark:hover:bg-[#1E2026] dark:border-white/10 dark:text-neutral-200 dark:hover:text-white text-xs font-medium disabled:opacity-50"
+                  >
+                    <PikaIcon
+                      icon={RefreshIcon}
+                      size={14}
+                      className={`transition-transform duration-500 ${
+                        isRefreshing ? "animate-spin text-[#C8102E]" : ""
+                      }`}
+                    />
+                    <span>{isRefreshing ? "Syncing..." : "Sync commits"}</span>
+                  </Button>
+                </Focusable>
+                <Tooltip>Sync latest GitHub commits</Tooltip>
+              </TooltipTrigger>
 
-        {/* Main Dashboard Card */}
-        <div className="dark bg-[#16171B] border border-white/[0.08] rounded-2xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden">
-
-          {/* Profile Header Row */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 md:pb-8 mb-6 md:mb-8 border-b border-white/10">
-            <div className="flex items-center gap-4">
-              <div className="relative w-12 h-12 rounded-full border border-white/20 overflow-hidden bg-neutral-900 flex-shrink-0">
-                {data?.profile?.avatar_url ? (
-                  <Image
-                    src={data.profile.avatar_url}
-                    alt={data.profile.name || "Wasim Aktar"}
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center font-bold font-mono text-[#C8102E] text-sm">
-                    WA
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-col">
-                <h3 className="text-lg md:text-xl font-bold text-white tracking-tight leading-tight">
-                  {data?.profile?.name || "Wasim Aktar"}
-                </h3>
-                <a
-                  href={`https://github.com/${data?.profile?.login || "wasim2402"}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs md:text-sm text-neutral-400 font-mono hover:text-[#C8102E] transition-colors"
-                >
-                  github.com/{data?.profile?.login || "wasim2402"}
-                </a>
-              </div>
-            </div>
-
-            {/* Year / Total Badge */}
-            <Chip
-              variant="subtle"
-              className="self-start sm:self-auto !rounded-full px-3.5 py-1.5 gap-2 border border-white/10 !bg-[#1D1E23] text-xs font-mono font-medium tabular-nums !text-neutral-200"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#D8F999]" />
-              <span>
-                {stats.year} · {stats.total.toLocaleString()} contributions
-              </span>
-            </Chip>
-          </div>
-
-          {/* Contribution Heatmap Stage */}
-          {loading ? (
-            /* BoardUI Skeleton Loading State */
-            <div className="py-6 flex flex-col gap-4">
-              <Skeleton shape="text" className="h-4 w-48" />
-              <Skeleton shape="rect" className="h-32 w-full" />
-              <div className="flex justify-end">
-                <SkeletonText lines={1} className="w-32" />
-              </div>
-            </div>
-          ) : error ? (
-            /* Graceful Error State */
-            <div className="py-12 text-center flex flex-col items-center justify-center">
-              <p className="text-neutral-400 text-sm font-mono mb-4">
-                GitHub activity unavailable right now.
-              </p>
-              <a
+              <ButtonLink
+                variant="secondary"
                 href="https://github.com/wasim2402"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#C8102E] hover:underline font-mono"
+                className="!h-auto inline-flex items-center gap-2 px-4 py-2 !rounded-xl bg-[#111111] hover:bg-[#262626] text-white border border-black/10 dark:bg-white dark:hover:bg-neutral-200 dark:text-[#111111] text-xs font-medium w-fit group"
               >
-                View directly on GitHub ↗
-              </a>
+                <span>View GitHub profile</span>
+                <PikaIcon
+                  icon={ExternalLinkSquareIcon}
+                  size={14}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </ButtonLink>
             </div>
-          ) : (
-            /* Heatmap Grid */
-            <div className="relative">
-              {/* Horizontally scrollable container on smaller screens */}
-              <div className="overflow-x-auto pb-4 pt-1 [scrollbar-width:none] -mx-2 px-2">
-                <div className="w-max pr-2 select-none">
-                  {/* Month Labels Header aligned with week columns */}
-                  <div className="flex gap-1.5 mb-2">
-                    <div className="w-6 sm:w-7 flex-shrink-0" />
+          </div>
+        </div>
+
+        {/* Main Dashboard Card aligned to the 3/4 content rail on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-start-4 md:col-span-9 bg-[#FAFAFA] dark:bg-[#141416] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl p-5 sm:p-7 md:p-8 relative overflow-hidden">
+            {/* Profile Header Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <div className="flex items-center gap-3.5">
+                <div className="relative w-11 h-11 rounded-full border border-black/10 dark:border-white/15 overflow-hidden bg-neutral-200 dark:bg-neutral-900 flex-shrink-0">
+                  {data?.profile?.avatar_url ? (
+                    <Image
+                      src={data.profile.avatar_url}
+                      alt={data.profile.name || "Wasim Aktar"}
+                      fill
+                      sizes="44px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-semibold text-[#C8102E] text-sm">
+                      WA
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-col">
+                  <h3 className="text-base md:text-lg font-medium text-[#111111] dark:text-white tracking-tight leading-tight">
+                    {data?.profile?.name || "Wasim Aktar"}
+                  </h3>
+                  <a
+                    href={`https://github.com/${data?.profile?.login || "wasim2402"}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs md:text-sm text-[#737373] dark:text-neutral-400 hover:text-[#C8102E] transition-colors"
+                  >
+                    github.com/{data?.profile?.login || "wasim2402"}
+                  </a>
+                </div>
+              </div>
+
+              {/* Year / Total Badge */}
+              <Chip
+                variant="subtle"
+                className="self-start sm:self-auto !rounded-full px-3.5 py-1.5 gap-2 border border-black/10 dark:border-white/10 !bg-white dark:!bg-[#1C1D22] text-xs font-medium tabular-nums !text-[#111111] dark:!text-neutral-200"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#65AA5C]" />
+                <span>
+                  {stats.year} · {stats.total.toLocaleString()} contributions
+                </span>
+              </Chip>
+            </div>
+
+            {/* Contribution Heatmap Stage */}
+            {loading ? (
+              <div className="py-6 flex flex-col gap-4">
+                <Skeleton shape="text" className="h-4 w-48" />
+                <Skeleton shape="rect" className="h-32 w-full" />
+                <div className="flex justify-end">
+                  <SkeletonText lines={1} className="w-32" />
+                </div>
+              </div>
+            ) : error ? (
+              <div className="py-12 text-center flex flex-col items-center justify-center">
+                <p className="text-[#737373] dark:text-neutral-400 text-sm mb-4">
+                  GitHub activity unavailable right now.
+                </p>
+                <a
+                  href="https://github.com/wasim2402"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#C8102E] hover:underline font-medium"
+                >
+                  View directly on GitHub ↗
+                </a>
+              </div>
+            ) : (
+              <div className="relative">
+                <div className="w-full pb-2 pt-1 select-none">
+                  {/* Month Labels Header */}
+                  <div className="flex gap-1.5 sm:gap-2 mb-1.5">
+                    <div className="w-5 sm:w-6 flex-shrink-0" />
                     <div
-                      className="grid gap-[3px] h-4 relative"
+                      className="flex-1 min-w-0 grid gap-[1.5px] sm:gap-[2px] md:gap-[2.5px] h-4 relative"
                       style={{
-                        gridTemplateColumns: `repeat(${weeks.length}, 13px)`,
+                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
                       }}
                     >
                       {monthLabels.map(({ month, colIndex }, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] sm:text-[11px] font-mono text-neutral-400 whitespace-nowrap overflow-visible pointer-events-none"
+                          className="text-[9px] sm:text-[10px] text-[#737373] dark:text-neutral-400 whitespace-nowrap overflow-visible pointer-events-none"
                           style={{
                             gridColumnStart: colIndex + 1,
                           }}
@@ -445,10 +427,9 @@ export default function GitHubContributions() {
                     </div>
                   </div>
 
-                  {/* Heatmap Matrix: Weekdays + 7 Rows */}
-                  <div className="flex gap-1.5">
-                    {/* Weekday Labels (Mon, Wed, Fri) */}
-                    <div className="flex flex-col justify-between py-[1px] text-[10px] font-mono text-neutral-500 w-6 sm:w-7 flex-shrink-0 leading-none" style={{ height: `${7 * 13 + 6 * 3}px` }}>
+                  {/* Heatmap Matrix — fluid 100% fit with zero horizontal scroll */}
+                  <div className="flex gap-1.5 sm:gap-2 items-stretch">
+                    <div className="grid grid-rows-7 gap-[1.5px] sm:gap-[2px] md:gap-[2.5px] items-center text-[9px] sm:text-[10px] text-[#737373] dark:text-neutral-500 w-5 sm:w-6 flex-shrink-0 leading-none">
                       <span className="opacity-0">Sun</span>
                       <span>Mon</span>
                       <span className="opacity-0">Tue</span>
@@ -458,24 +439,23 @@ export default function GitHubContributions() {
                       <span className="opacity-0">Sat</span>
                     </div>
 
-                    {/* Columns of Weeks */}
                     <div
-                      className="grid gap-[3px]"
+                      className="flex-1 min-w-0 grid gap-[1.5px] sm:gap-[2px] md:gap-[2.5px]"
                       style={{
-                        gridTemplateColumns: `repeat(${weeks.length}, 13px)`,
+                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
                       }}
                     >
                       {weeks.map((week, colIdx) => (
                         <div
                           key={colIdx}
-                          className="flex flex-col gap-[3px]"
+                          className="grid grid-rows-7 gap-[1.5px] sm:gap-[2px] md:gap-[2.5px]"
                         >
                           {week.map((day, rowIdx) => {
                             if (!day) {
                               return (
                                 <div
                                   key={rowIdx}
-                                  className="w-[13px] h-[13px] opacity-0 pointer-events-none"
+                                  className="w-full aspect-square opacity-0 pointer-events-none"
                                 />
                               )
                             }
@@ -492,7 +472,7 @@ export default function GitHubContributions() {
                                   })
                                 }}
                                 onMouseLeave={() => setHoveredCell(null)}
-                                className={`w-[13px] h-[13px] rounded-[2px] cursor-pointer transition-[border-color,opacity] duration-150 hover:border-white/75 ${getCellColor(
+                                className={`w-full aspect-square rounded-[2px] cursor-pointer transition-[border-color,opacity] duration-150 hover:border-black/60 dark:hover:border-white/75 ${getCellColor(
                                   day.level
                                 )}`}
                               />
@@ -503,92 +483,88 @@ export default function GitHubContributions() {
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Floating Tooltip */}
-              {hoveredCell && (
-                <div
-                  className="fixed z-[10000] pointer-events-none -translate-x-1/2 -translate-y-full pb-2.5"
-                  style={{
-                    left: hoveredCell.x,
-                    top: hoveredCell.y,
-                  }}
-                >
-                  <div className="bg-[#181818] border border-white/20 text-white rounded-lg px-3 py-1.5 shadow-2xl text-center whitespace-nowrap backdrop-blur-md">
-                    <p className="text-xs font-semibold tracking-wide">
-                      {hoveredCell.day.count === 0
-                        ? "No contributions"
-                        : `${hoveredCell.day.count} contribution${
-                            hoveredCell.day.count === 1 ? "" : "s"
-                          }`}
-                    </p>
-                    <p className="text-[10px] text-neutral-400 font-mono mt-0.5">
-                      {formatTooltipDate(hoveredCell.day.date)}
-                    </p>
+                {/* Floating Tooltip */}
+                {hoveredCell && (
+                  <div
+                    className="fixed z-[10000] pointer-events-none -translate-x-1/2 -translate-y-full pb-2.5"
+                    style={{
+                      left: hoveredCell.x,
+                      top: hoveredCell.y,
+                    }}
+                  >
+                    <div className="bg-[#111111] border border-black/15 dark:border-white/20 text-white rounded-lg px-3 py-1.5 shadow-lg text-center whitespace-nowrap">
+                      <p className="text-xs font-medium">
+                        {hoveredCell.day.count === 0
+                          ? "No contributions"
+                          : `${hoveredCell.day.count} contribution${
+                              hoveredCell.day.count === 1 ? "" : "s"
+                            }`}
+                      </p>
+                      <p className="text-[11px] text-neutral-400 mt-0.5">
+                        {formatTooltipDate(hoveredCell.day.date)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Legend (Bottom Right) */}
-              <div className="flex items-center justify-end gap-2 mt-4 text-xs font-mono text-neutral-400">
-                <span>Less</span>
-                <div className="flex gap-1 items-center">
-                  {LEVEL_COLORS.map((colorClass, idx) => (
-                    <span
-                      key={idx}
-                      className={`w-2.5 h-2.5 rounded-[2px] ${colorClass}`}
-                    />
-                  ))}
+                {/* Legend */}
+                <div className="flex items-center justify-end gap-2 mt-3 text-xs text-[#737373] dark:text-neutral-400">
+                  <span>Less</span>
+                  <div className="flex gap-1 items-center">
+                    {LEVEL_COLORS.map((colorClass, idx) => (
+                      <span
+                        key={idx}
+                        className={`w-2.5 h-2.5 rounded-[2px] ${colorClass}`}
+                      />
+                    ))}
+                  </div>
+                  <span>More</span>
                 </div>
-                <span>More</span>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Contribution Statistics Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 mt-8 border-t border-white/[0.08]">
-            {/* Total Contributions */}
-            <div className="flex flex-col">
-              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
-                <PikaIcon icon={GitBranchIcon} size={14} className="text-neutral-500" />
-                Total commits
-              </span>
-              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
-                {loading ? "—" : stats.total.toLocaleString()}
-              </span>
-            </div>
+            {/* Contribution Statistics Row */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 mt-6 border-t border-black/[0.08] dark:border-white/[0.08]">
+              <div className="flex flex-col">
+                <span className="text-xs text-[#737373] dark:text-neutral-400 mb-1 flex items-center gap-1.5">
+                  <PikaIcon icon={GitBranchIcon} size={13} className="text-[#737373] dark:text-neutral-500" />
+                  Total commits
+                </span>
+                <span className="text-2xl font-medium tabular-nums text-[#111111] dark:text-neutral-100 tracking-tight">
+                  {loading ? "—" : stats.total.toLocaleString()}
+                </span>
+              </div>
 
-            {/* Active Weeks */}
-            <div className="flex flex-col">
-              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
-                <PikaIcon icon={CalendarIcon} size={14} className="text-neutral-500" />
-                Active weeks
-              </span>
-              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
-                {loading ? "—" : stats.activeWeeks}
-              </span>
-            </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-[#737373] dark:text-neutral-400 mb-1 flex items-center gap-1.5">
+                  <PikaIcon icon={CalendarIcon} size={13} className="text-[#737373] dark:text-neutral-500" />
+                  Active weeks
+                </span>
+                <span className="text-2xl font-medium tabular-nums text-[#111111] dark:text-neutral-100 tracking-tight">
+                  {loading ? "—" : stats.activeWeeks}
+                </span>
+              </div>
 
-            {/* Best Day */}
-            <div className="flex flex-col">
-              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
-                <PikaIcon icon={TrophyIcon} size={14} className="text-neutral-500" />
-                Best day
-              </span>
-              <span className="text-xl sm:text-2xl md:text-[26px] font-semibold tabular-nums text-neutral-100 tracking-tight truncate">
-                {loading ? "—" : stats.bestDay}
-              </span>
-            </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-[#737373] dark:text-neutral-400 mb-1 flex items-center gap-1.5">
+                  <PikaIcon icon={TrophyIcon} size={13} className="text-[#737373] dark:text-neutral-500" />
+                  Best day
+                </span>
+                <span className="text-xl sm:text-2xl font-medium tabular-nums text-[#111111] dark:text-neutral-100 tracking-tight truncate">
+                  {loading ? "—" : stats.bestDay}
+                </span>
+              </div>
 
-            {/* Current Streak */}
-            <div className="flex flex-col">
-              <span className="text-xs font-mono text-neutral-400 mb-1.5 flex items-center gap-2">
-                <PikaIcon icon={FireIcon} size={14} className="text-neutral-500" />
-                Current streak
-              </span>
-              <span className="text-2xl sm:text-3xl font-semibold tabular-nums text-neutral-100 tracking-tight">
-                {loading ? "—" : `${stats.currentStreak} ${stats.currentStreak === 1 ? "day" : "days"}`}
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xs text-[#737373] dark:text-neutral-400 mb-1 flex items-center gap-1.5">
+                  <PikaIcon icon={FireIcon} size={13} className="text-[#737373] dark:text-neutral-500" />
+                  Current streak
+                </span>
+                <span className="text-2xl font-medium tabular-nums text-[#111111] dark:text-neutral-100 tracking-tight">
+                  {loading ? "—" : `${stats.currentStreak} ${stats.currentStreak === 1 ? "day" : "days"}`}
+                </span>
+              </div>
             </div>
           </div>
         </div>

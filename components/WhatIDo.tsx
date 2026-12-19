@@ -1,168 +1,101 @@
 "use client"
 
-import { useRef } from "react"
-import { Archivo } from "next/font/google"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { SectionLabel, TwoToneLead } from "./ui/SectionHeader"
 import { RoughAnnotate } from "./ui/RoughAnnotate"
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800']
-})
 
 const services = [
   {
-    id: "001",
+    id: "01",
     title: "AI-Powered Web Experiences",
-    description: "Building smart, modern web applications leveraging the latest AI technologies to deliver personalized and dynamic user experiences."
+    description:
+      "Building smart, modern web applications leveraging the latest AI technologies to deliver responsive and dynamic user experiences.",
   },
   {
-    id: "002",
+    id: "02",
     title: "Modern Frontend Engineering",
-    description: "Crafting highly interactive, fast, and accessible user interfaces using cutting-edge frameworks like React and Next.js."
+    description:
+      "Crafting interactive, fast, and accessible user interfaces using React, Next.js, and TypeScript.",
   },
   {
-    id: "003",
+    id: "03",
     title: "Full-Stack Product Development",
-    description: "Architecting scalable and resilient end-to-end solutions, from robust backend systems to intuitive client-side applications."
+    description:
+      "Architecting scalable and resilient end-to-end solutions, from backend APIs to intuitive client applications.",
   },
   {
-    id: "004",
+    id: "04",
     title: "UI/UX & Responsive Interfaces",
-    description: "Designing intuitive, user-centric interfaces that provide seamless and pixel-perfect experiences across all devices and screen sizes."
+    description:
+      "Designing user-centric interfaces with clean visual hierarchy across desktop, tablet, and mobile.",
   },
   {
-    id: "005",
+    id: "05",
     title: "API Integrations & Automation",
-    description: "Optimizing business processes by connecting third-party services and integrating automation tools to reduce manual work."
-  }
+    description:
+      "Connecting third-party services, REST APIs, and automation workflows to eliminate manual overhead.",
+  },
 ]
 
 export default function WhatIDo() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  
-  // Track scroll progress through the 300vh container
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  })
-
-  // 1. Counter-Scroll Pinning (Bulletproof)
-  // Instead of relying on CSS sticky or GSAP fixed positioning (which both break easily), 
-  // we physically translate the container down exactly as much as the user scrolls down!
-  // Since the wrapper is 300vh and the viewport is 100vh, the total scroll distance is 200vh.
-  const pinY = useTransform(scrollYProgress, [0, 1], ["0vh", "200vh"])
-
-  // 2. Right Column Animation
-  // It moves up relative to the pinned container.
-  const rightColumnY = useTransform(scrollYProgress, [0, 1], ["20vh", "-120vh"])
-
   return (
-    <section id="services" className="bg-[#111111] text-white relative border-t border-white/10">
-      
-      {/* 
-        Desktop View (Pinned Scroll)
-        Hidden on mobile, block on tablet and up.
-      */}
-      <div ref={containerRef} className="hidden md:block h-[300vh] relative w-full overflow-hidden">
-        <motion.div 
-          style={{ y: pinY }} 
-          className="absolute top-0 left-0 w-full h-screen overflow-hidden flex items-center"
-        >
-          <div className="absolute top-12 left-6 md:left-12 lg:left-16 flex items-center gap-2.5 z-20">
-            <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-            <span className="text-xs font-medium tracking-[0.06em] text-neutral-400">Services</span>
+    <section
+      id="services"
+      className="py-20 md:py-28 bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F4F4F5] relative border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-12 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          {/* Left Column (1/4 rail): + Services */}
+          <div className="md:col-span-3 pt-1">
+            <SectionLabel title="Services" subtitle="How I can help" />
           </div>
 
-          <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 items-start relative h-full">
-            <div className="md:col-span-5 lg:col-span-4 flex flex-col pt-[15vh] md:pt-[25vh]">
-              <h2 className={`text-6xl md:text-7xl lg:text-[96px] font-semibold leading-[0.92] tracking-tighter mb-8 ${archivo.className}`}>
-                WHAT I<br />
-                <RoughAnnotate
-                  type="circle"
-                  color="#C8102E"
-                  strokeWidth={3}
-                  padding={8}
-                  delay={250}
-                >
-                  DO.
-                </RoughAnnotate>
-              </h2>
-              <p className="text-neutral-300 text-lg md:text-xl max-w-[380px] leading-relaxed font-normal">
-                From brand identity to AI-powered websites — I deliver clean, fast, and user-friendly solutions that help businesses grow.
-              </p>
-            </div>
+          {/* Right Column (3/4 rail): Two-tone headline + clean numbered service rows */}
+          <div className="md:col-span-9 flex flex-col">
+            <TwoToneLead
+              primary="From brand identity to AI-powered web apps."
+              secondary={
+                <>
+                  I deliver{" "}
+                  <RoughAnnotate
+                    type="underline"
+                    color="#C8102E"
+                    strokeWidth={2.5}
+                    padding={3}
+                    delay={200}
+                  >
+                    clean, fast
+                  </RoughAnnotate>{" "}
+                  and resilient solutions that help products grow.
+                </>
+              }
+              className="mb-12 max-w-3xl"
+            />
 
-            <div className="md:col-span-7 lg:col-span-8 md:pl-12 lg:pl-20 h-full relative md:border-l border-white/10">
-              <motion.div
-                style={{ y: rightColumnY }}
-                className="flex flex-col gap-12 md:gap-16 pt-[25vh] w-full absolute top-0 left-0"
-              >
-                {services.map((service) => (
-                  <div key={service.id} className="grid grid-cols-1 md:grid-cols-[64px_1fr] gap-3 md:gap-6 border-b border-white/10 pb-12 md:pb-16">
-                    <span className="text-[#C8102E] text-base md:text-lg font-mono font-medium tabular-nums pt-1">
+            <div className="flex flex-col w-full">
+              {services.map((service) => (
+                <div
+                  key={service.id}
+                  className="flex flex-col py-6 md:py-7 border-t border-black/[0.08] dark:border-white/[0.08] first:border-t-0 first:pt-0"
+                >
+                  <div className="flex items-baseline gap-5 md:gap-7">
+                    <span className="text-[#737373] dark:text-[#8E8E93] text-sm md:text-base font-medium tabular-nums w-8 shrink-0">
                       {service.id}
                     </span>
-                    <div className="flex flex-col gap-4">
-                      <h3 className={`text-2xl md:text-3xl lg:text-4xl font-medium tracking-tight text-neutral-100 ${archivo.className}`}>
+                    <div className="flex flex-col gap-1.5">
+                      <h3 className="text-[#111111] dark:text-[#F4F4F5] text-lg md:text-xl font-medium tracking-tight">
                         {service.title}
                       </h3>
-                      <p className="text-neutral-400 text-base md:text-lg leading-relaxed max-w-2xl">
+                      <p className="text-[#737373] dark:text-[#8E8E93] text-sm md:text-base leading-relaxed max-w-2xl">
                         {service.description}
                       </p>
                     </div>
                   </div>
-                ))}
-              </motion.div>
+                </div>
+              ))}
             </div>
           </div>
-        </motion.div>
-      </div>
-
-      {/* 
-        Mobile View (Static Stack)
-        Block on mobile, hidden on tablet and up.
-      */}
-      <div className="block md:hidden relative w-full pt-24 pb-20 px-6">
-        <div className="flex items-center gap-2.5 mb-8">
-          <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-          <span className="text-xs font-medium tracking-[0.06em] text-neutral-400">Services</span>
-        </div>
-
-        <h2 className={`text-5xl font-semibold leading-[1] tracking-tighter mb-6 ${archivo.className}`}>
-          WHAT I<br />
-          <RoughAnnotate
-            type="circle"
-            color="#C8102E"
-            strokeWidth={3}
-            padding={6}
-            delay={250}
-          >
-            DO.
-          </RoughAnnotate>
-        </h2>
-
-        <p className="text-neutral-300 text-lg leading-relaxed font-normal mb-16">
-          From brand identity to AI-powered websites — I deliver clean, fast, and user-friendly solutions that help businesses grow.
-        </p>
-
-        <div className="flex flex-col gap-12">
-          {services.map((service) => (
-            <div key={service.id} className="flex flex-col border-b border-white/10 pb-8">
-              <span className="text-[#C8102E] text-base font-mono font-medium tabular-nums mb-3">
-                {service.id}
-              </span>
-              <h3 className={`text-2xl font-medium tracking-tight text-neutral-100 mb-3 ${archivo.className}`}>
-                {service.title}
-              </h3>
-              <p className="text-neutral-400 text-base leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
-
     </section>
   )
 }

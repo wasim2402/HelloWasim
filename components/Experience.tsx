@@ -1,22 +1,11 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Archivo, Instrument_Serif } from "next/font/google"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SectionLabel, TwoToneLead } from "./ui/SectionHeader"
 
 gsap.registerPlugin(ScrollTrigger)
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-})
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-})
 
 interface MilestoneItem {
   id: string
@@ -414,26 +403,45 @@ export default function Experience() {
       ref={sectionRef}
       id="experience"
       aria-label="Career journey timeline"
-      className="exp-root relative bg-[#050505] text-white py-24 md:py-36 overflow-hidden border-t border-white/[0.08] selection:bg-white selection:text-black"
+      className="exp-root relative bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F4F4F5] py-20 md:py-28 overflow-hidden border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300 selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111]"
     >
       <style>{`
+        .exp-root {
+          --exp-track: rgba(17,17,17,0.12);
+          --exp-halo: rgba(17,17,17,0.08);
+          --exp-line: #171717;
+          --exp-focus: #C8102E;
+          --exp-stem-muted: rgba(17,17,17,0.35);
+          --exp-stem-fade: rgba(17,17,17,0.06);
+          --exp-focus-fade: rgba(200,16,46,0.12);
+        }
+        .dark .exp-root {
+          --exp-track: rgba(255,255,255,0.12);
+          --exp-halo: rgba(234,234,234,0.14);
+          --exp-line: #EAEAEA;
+          --exp-focus: #F5E6B8;
+          --exp-stem-muted: rgba(234,234,234,0.55);
+          --exp-stem-fade: rgba(234,234,234,0.08);
+          --exp-focus-fade: rgba(245,230,184,0.12);
+        }
+
         .exp-ms .exp-node-halo { opacity: 0; transform: scale(0.75); }
-        .exp-ms .exp-node-core { width: 10px; height: 10px; background: rgba(255,255,255,0.3); box-shadow: none; }
+        .exp-ms .exp-node-core { width: 10px; height: 10px; background: var(--exp-track); box-shadow: none; }
         .exp-ms .exp-stem { opacity: 0.25; }
         .exp-ms .exp-copy { opacity: 0; }
         .exp-ms[data-pos="above"] .exp-copy { transform: translate3d(calc(-50% - 10px), 14px, 0); }
         .exp-ms[data-pos="below"] .exp-copy { transform: translate3d(calc(-50% - 10px), -14px, 0); }
 
-        .exp-ms[data-reached="true"] .exp-node-halo { opacity: 1; transform: scale(1); background: rgba(255,255,255,0.14); }
-        .exp-ms[data-reached="true"] .exp-node-core { width: 12px; height: 12px; background: #EAEAEA; box-shadow: 0 0 12px rgba(255,255,255,0.85), 0 0 0 4px rgba(255,255,255,0.09); }
-        .exp-ms[data-reached="true"] .exp-stem { opacity: 0.8; }
+        .exp-ms[data-reached="true"] .exp-node-halo { opacity: 1; transform: scale(1); background: var(--exp-halo); }
+        .exp-ms[data-reached="true"] .exp-node-core { width: 12px; height: 12px; background: var(--exp-line); box-shadow: 0 0 0 4px var(--exp-halo); }
+        .exp-ms[data-reached="true"] .exp-stem { opacity: 0.85; }
         .exp-ms[data-reached="true"] .exp-copy { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
         .exp-ms[data-dimmed="true"] .exp-copy { opacity: 0.36; }
         .exp-ms[data-dimmed="true"] .exp-stem { opacity: 0.3; }
 
-        .exp-ms[data-focused="true"] .exp-node-halo { opacity: 1; transform: scale(1.2); background: rgba(229,193,88,0.26); }
-        .exp-ms[data-focused="true"] .exp-node-core { width: 14px; height: 14px; background: #F5E6B8; box-shadow: 0 0 16px rgba(245,230,184,0.95), 0 0 0 4px rgba(229,193,88,0.2); }
+        .exp-ms[data-focused="true"] .exp-node-halo { opacity: 1; transform: scale(1.2); background: var(--exp-focus-fade); }
+        .exp-ms[data-focused="true"] .exp-node-core { width: 14px; height: 14px; background: var(--exp-focus); box-shadow: 0 0 0 4px var(--exp-focus-fade); }
         .exp-ms[data-focused="true"] .exp-stem { opacity: 1; }
         .exp-ms[data-focused="true"] .exp-copy { opacity: 1; transform: translate3d(calc(-50% + 4px), 0, 0); }
 
@@ -443,63 +451,37 @@ export default function Experience() {
         .exp-mnode[data-reached="true"] .exp-mnode-halo { opacity: 1; }
       `}</style>
 
-      {/* Subtle Dark World-Map Atmosphere + Radial Vignette */}
+      {/* Subtle World-Map Watermark */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 55% at 50% 48%, rgba(255,255,255,0.035) 0%, rgba(5,5,5,0) 75%)",
-          }}
-        />
         <img
           src="/world-map.svg"
           alt=""
           aria-hidden="true"
-          className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[1180px] max-w-[130%] h-auto opacity-[0.04] grayscale invert select-none"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, #050505 0%, rgba(5,5,5,0) 16%, rgba(5,5,5,0) 84%, #050505 100%)",
-          }}
+          className="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 w-[1120px] max-w-[130%] h-auto opacity-[0.045] grayscale dark:invert dark:opacity-[0.04] select-none"
         />
       </div>
 
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 lg:px-16 relative z-10">
-        {/* 1. Section Introduction */}
-        <header className="max-w-3xl mb-16 md:mb-24">
-          <div className="flex items-center gap-2.5 mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#E5C158]" />
-            <span className="text-xs font-mono font-medium tracking-[0.04em] text-neutral-400">
-              The journey so far
-            </span>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-12 relative z-10">
+        {/* 1. Section Introduction: + Journey (Left 1/4) + Two-Tone Lead (Right 3/4) */}
+        <header className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start mb-14 md:mb-20">
+          <div className="md:col-span-3 pt-1">
+            <SectionLabel title="Journey" subtitle="Every step shaped the next" />
           </div>
 
-          <h2
-            className={`text-[2.4rem] sm:text-5xl md:text-6xl lg:text-[68px] font-bold tracking-tight leading-[1.02] text-[#F5F5F5] ${archivo.className}`}
-          >
-            Every step{" "}
-            <span
-              className={`font-normal italic text-[#EAEAEA] ${instrument.className}`}
-              style={{ letterSpacing: "-0.01em" }}
-            >
-              shaped the next.
-            </span>
-          </h2>
-
-          <p className="mt-5 text-sm sm:text-base md:text-lg text-neutral-400 leading-relaxed max-w-xl font-normal">
-            From foundational science and information technology to building autonomous AI interfaces and shipping production web products.
-          </p>
+          <div className="md:col-span-9">
+            <TwoToneLead
+              primary="From foundational science and information technology."
+              secondary="To building autonomous AI interfaces and shipping production web products."
+              className="max-w-3xl"
+            />
+          </div>
         </header>
 
         {/* 2A. Desktop & Tablet Winding Bezier Timeline (>= 768px) */}
         <div
           ref={desktopStageRef}
-          className="hidden md:block relative w-full md:h-[700px] lg:h-[780px] xl:h-[820px]"
+          className="hidden md:block relative w-full md:h-[680px] lg:h-[740px]"
         >
-          {/* SVG Serpentine Path (GPU-friendly crisp vector strokes) */}
           <svg
             viewBox="0 0 1200 860"
             preserveAspectRatio="none"
@@ -510,30 +492,30 @@ export default function Experience() {
             <path
               d={DESKTOP_PATH_D}
               fill="none"
-              stroke="rgba(255,255,255,0.11)"
+              stroke="var(--exp-track)"
               strokeWidth="1.5"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
 
-            {/* Soft outer glow stroke synchronized imperatively without filter raster lag */}
+            {/* Soft outer halo stroke synchronized imperatively */}
             <path
               ref={desktopHaloRef}
               d={DESKTOP_PATH_D}
               fill="none"
-              stroke="rgba(234,234,234,0.14)"
+              stroke="var(--exp-halo)"
               strokeWidth="7"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
               style={{ willChange: "stroke-dashoffset" }}
             />
 
-            {/* Main crisp white curved path */}
+            {/* Main crisp curved path */}
             <path
               ref={desktopPathRef}
               d={DESKTOP_PATH_D}
               fill="none"
-              stroke="#EAEAEA"
+              stroke="var(--exp-line)"
               strokeWidth="2"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -545,7 +527,7 @@ export default function Experience() {
               <path
                 d={DESKTOP_PATH_D}
                 fill="none"
-                stroke="#F5E6B8"
+                stroke="var(--exp-focus)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
@@ -606,11 +588,11 @@ export default function Experience() {
                     transform: "translateX(-50%)",
                     background: isAbove
                       ? isFocused
-                        ? "linear-gradient(to top, rgba(245,230,184,0.9), rgba(245,230,184,0.12))"
-                        : "linear-gradient(to top, rgba(234,234,234,0.7), rgba(234,234,234,0.08))"
+                        ? "linear-gradient(to top, var(--exp-focus), var(--exp-focus-fade))"
+                        : "linear-gradient(to top, var(--exp-stem-muted), var(--exp-stem-fade))"
                       : isFocused
-                      ? "linear-gradient(to bottom, rgba(245,230,184,0.9), rgba(245,230,184,0.12))"
-                      : "linear-gradient(to bottom, rgba(234,234,234,0.7), rgba(234,234,234,0.08))",
+                      ? "linear-gradient(to bottom, var(--exp-focus), var(--exp-focus-fade))"
+                      : "linear-gradient(to bottom, var(--exp-stem-muted), var(--exp-stem-fade))",
                   }}
                 />
 
@@ -619,7 +601,7 @@ export default function Experience() {
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   onClick={() => setSelectedIdx((prev) => (prev === idx ? null : idx))}
-                  className={`exp-copy absolute left-0 w-[256px] lg:w-[296px] xl:w-[320px] cursor-pointer select-none transition-[transform,opacity] duration-300 ease-out will-change-transform ${
+                  className={`exp-copy absolute left-0 w-[235px] lg:w-[270px] xl:w-[290px] cursor-pointer select-none transition-[transform,opacity] duration-300 ease-out will-change-transform ${
                     isAbove
                       ? "bottom-[64px] lg:bottom-[72px] flex flex-col justify-end"
                       : "top-[64px] lg:top-[72px]"
@@ -628,28 +610,26 @@ export default function Experience() {
                   <div className="flex items-baseline justify-between gap-2 mb-1.5">
                     <span
                       className={`text-xs lg:text-[13px] font-medium tabular-nums tracking-tight transition-colors duration-200 ${
-                        isFocused ? "text-[#F5E6B8]" : "text-neutral-200"
+                        isFocused ? "text-[#C8102E] dark:text-[#F5E6B8]" : "text-[#111111] dark:text-neutral-200"
                       }`}
                     >
                       {item.period}
                     </span>
-                    <span className="text-[11px] font-mono text-neutral-500">
+                    <span className="text-[11px] text-[#737373] dark:text-neutral-500">
                       {item.id} · {item.stage}
                     </span>
                   </div>
 
-                  <h3
-                    className={`text-base lg:text-[19px] font-semibold tracking-tight leading-snug text-[#EAEAEA] transition-colors duration-300 ${archivo.className}`}
-                  >
+                  <h3 className="text-base lg:text-[18px] font-medium tracking-tight leading-snug text-[#111111] dark:text-[#EAEAEA] transition-colors duration-200">
                     {item.role}
                   </h3>
 
-                  <p className="text-xs font-mono tracking-wide text-white/55 mt-0.5 mb-2">
-                    {item.organization} <span className="text-white/30">·</span>{" "}
-                    <span className="text-white/40">{item.location}</span>
+                  <p className="text-xs text-[#525252] dark:text-white/55 mt-0.5 mb-2">
+                    {item.organization} <span className="opacity-50">·</span>{" "}
+                    <span className="text-[#737373] dark:text-white/40">{item.location}</span>
                   </p>
 
-                  <p className="text-xs lg:text-[13px] text-neutral-400 leading-relaxed mb-3">
+                  <p className="text-xs lg:text-[13px] text-[#737373] dark:text-neutral-400 leading-relaxed mb-3">
                     {item.description}
                   </p>
 
@@ -657,8 +637,10 @@ export default function Experience() {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className={`text-[10px] font-mono tracking-wider transition-colors duration-300 ${
-                          isFocused ? "text-[#E5C158]/90" : "text-white/45"
+                        className={`text-[11px] transition-colors duration-200 ${
+                          isFocused
+                            ? "text-[#C8102E] dark:text-[#E5C158]/90"
+                            : "text-[#737373] dark:text-white/45"
                         }`}
                       >
                         #{tag.replace(/\s+/g, "")}
@@ -683,17 +665,17 @@ export default function Experience() {
             <path
               d={mobileLayout.pathD}
               fill="none"
-              stroke="rgba(255,255,255,0.12)"
+              stroke="var(--exp-track)"
               strokeWidth="1.5"
               strokeLinecap="round"
             />
 
-            {/* Progressive glowing path */}
+            {/* Progressive path */}
             <path
               ref={mobilePathRef}
               d={mobileLayout.pathD}
               fill="none"
-              stroke="#EAEAEA"
+              stroke="var(--exp-line)"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ willChange: "stroke-dashoffset" }}
@@ -704,7 +686,7 @@ export default function Experience() {
               <path
                 d={mobileLayout.pathD}
                 fill="none"
-                stroke="#F5E6B8"
+                stroke="var(--exp-focus)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 style={{
@@ -714,7 +696,7 @@ export default function Experience() {
               />
             )}
 
-            {/* Connector lines and glowing nodes directly in SVG coordinate space */}
+            {/* Connector lines and nodes directly in SVG coordinate space */}
             {MILESTONES.map((item, idx) => {
               const cy = mobileLayout.nodeYs[idx] ?? 24 + idx * 180
               const cx = item.mobileX
@@ -734,7 +716,7 @@ export default function Experience() {
                     y1={cy}
                     x2={60}
                     y2={cy}
-                    stroke={isFocused ? "rgba(245,230,184,0.85)" : "rgba(234,234,234,0.38)"}
+                    stroke={isFocused ? "var(--exp-focus)" : "var(--exp-stem-muted)"}
                     strokeWidth="1"
                   />
                   <circle
@@ -742,13 +724,13 @@ export default function Experience() {
                     cx={cx}
                     cy={cy}
                     r={isFocused ? 11 : 9}
-                    fill={isFocused ? "rgba(229,193,88,0.24)" : "rgba(255,255,255,0.12)"}
+                    fill={isFocused ? "var(--exp-focus-fade)" : "var(--exp-halo)"}
                   />
                   <circle
                     cx={cx}
                     cy={cy}
                     r={isFocused ? 5.5 : 4.5}
-                    fill={isFocused ? "#F5E6B8" : "#EAEAEA"}
+                    fill={isFocused ? "var(--exp-focus)" : "var(--exp-line)"}
                   />
                 </g>
               )
@@ -773,25 +755,25 @@ export default function Experience() {
                   <div className="flex items-baseline justify-between gap-2 mb-1">
                     <span
                       className={`text-xs font-medium tabular-nums tracking-tight ${
-                        isFocused ? "text-[#F5E6B8]" : "text-neutral-200"
+                        isFocused ? "text-[#C8102E] dark:text-[#F5E6B8]" : "text-[#111111] dark:text-neutral-200"
                       }`}
                     >
                       {item.period}
                     </span>
-                    <span className="text-[11px] font-mono text-neutral-500">
+                    <span className="text-[11px] text-[#737373] dark:text-neutral-500">
                       {item.id} · {item.stage}
                     </span>
                   </div>
 
-                  <h3 className={`text-lg font-semibold text-[#EAEAEA] leading-snug ${archivo.className}`}>
+                  <h3 className="text-lg font-medium text-[#111111] dark:text-[#EAEAEA] leading-snug">
                     {item.role}
                   </h3>
 
-                  <p className="text-xs font-mono text-white/55 mt-0.5 mb-2">
-                    {item.organization} · <span className="text-white/40">{item.location}</span>
+                  <p className="text-xs text-[#525252] dark:text-white/55 mt-0.5 mb-2">
+                    {item.organization} · <span className="text-[#737373] dark:text-white/40">{item.location}</span>
                   </p>
 
-                  <p className="text-xs text-neutral-400 leading-relaxed mb-2.5">
+                  <p className="text-xs text-[#737373] dark:text-neutral-400 leading-relaxed mb-2.5">
                     {item.description}
                   </p>
 
@@ -799,8 +781,10 @@ export default function Experience() {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className={`text-[10px] font-mono tracking-wider ${
-                          isFocused ? "text-[#E5C158]/90" : "text-white/45"
+                        className={`text-[11px] ${
+                          isFocused
+                            ? "text-[#C8102E] dark:text-[#E5C158]/90"
+                            : "text-[#737373] dark:text-white/45"
                         }`}
                       >
                         #{tag.replace(/\s+/g, "")}

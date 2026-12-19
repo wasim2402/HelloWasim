@@ -157,17 +157,19 @@ export default function ScrollProfileCard({ ready = true }: ScrollProfileCardPro
       await new Promise((r) => setTimeout(r, 80))
       if (cancelled || !frontFaceRef.current) return
       if (window.scrollY > window.innerHeight * 0.6) {
+        frontFaceRef.current.classList.remove("opacity-0")
         frontFaceRef.current.style.opacity = ""
         hasPlayedRevealRef.current = true
         return
       }
 
       hasPlayedRevealRef.current = true
+      frontFaceRef.current.classList.remove("opacity-0")
       frontFaceRef.current.style.opacity = ""
       run = generate(frontFaceRef.current, {
         variant: "image",
         mode: "skeleton",
-        delay: 200,
+        delay: 0,
         duration: 2400,
         parent: cardEl,
       })
@@ -194,10 +196,9 @@ export default function ScrollProfileCard({ ready = true }: ScrollProfileCardPro
         {/* Front Face (Hero Profile) */}
         <div
           ref={frontFaceRef}
-          className="profile-face absolute inset-0 w-full h-full shadow-2xl overflow-hidden rounded-2xl"
+          className="profile-face absolute inset-0 w-full h-full shadow-2xl overflow-hidden rounded-2xl opacity-0"
           style={{
             backfaceVisibility: "hidden",
-            opacity: ready ? undefined : 0,
           }}
         >
           <Image

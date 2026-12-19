@@ -1,55 +1,55 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Archivo } from "next/font/google"
 import { motion, AnimatePresence } from "framer-motion"
 import { PikaIcon } from "@pikaicons/react"
 import { ChevronLeftIcon, ChevronRightIcon } from "@pikaicons/core-free"
 import Image from "next/image"
-import { RoughAnnotate } from "./ui/RoughAnnotate"
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800']
-})
+import { SectionLabel, TwoToneLead } from "./ui/SectionHeader"
 
 const allTestimonials = [
   {
-    quote: "Clean component boundaries and quick iteration. Wasim picks up ambiguous product specs and turns them into shippable UI without extra hand-holding.",
+    quote:
+      "Clean component boundaries and quick iteration. Wasim picks up ambiguous product specs and turns them into shippable UI without extra hand-holding.",
     name: "Engineering Lead",
     role: "Product Team",
-    image: "/profile.jpg"
+    image: "/profile.jpg",
   },
   {
-    quote: "Responsive across mobile breakpoints and careful with keyboard accessibility and state edge cases from the start.",
+    quote:
+      "Responsive across mobile breakpoints and careful with keyboard accessibility and state edge cases from the start.",
     name: "Frontend Partner",
     role: "Design Collaboration",
-    image: "/profile2.jpg"
+    image: "/profile2.jpg",
   },
   {
-    quote: "Dependable on tight release cycles—keeps bundle overhead low while delivering thoughtful motion and smooth interactions.",
+    quote:
+      "Dependable on tight release cycles—keeps bundle overhead low while delivering thoughtful motion and smooth interactions.",
     name: "Full-Stack Peer",
     role: "Engineering Sprint",
-    image: "/profile.jpg"
+    image: "/profile.jpg",
   },
   {
-    quote: "Turns rough Figma frames into clean React and Next.js primitives that the rest of the codebase can extend cleanly.",
+    quote:
+      "Turns rough Figma frames into clean React and Next.js primitives that the rest of the codebase can extend cleanly.",
     name: "UI/UX Designer",
     role: "Product Design",
-    image: "/profile2.jpg"
+    image: "/profile2.jpg",
   },
   {
-    quote: "Brings strong visual judgment paired with pragmatic TypeScript and API integration skills across the stack.",
+    quote:
+      "Brings strong visual judgment paired with pragmatic TypeScript and API integration skills across the stack.",
     name: "Tech Collaborator",
     role: "Web Architecture",
-    image: "/profile.jpg"
+    image: "/profile.jpg",
   },
   {
-    quote: "Calm under release pressure, documents edge cases clearly, and ships polished interfaces users immediately understand.",
+    quote:
+      "Calm under release pressure, documents edge cases clearly, and ships polished interfaces users immediately understand.",
     name: "Project Mentor",
     role: "Engineering Review",
-    image: "/profile2.jpg"
-  }
+    image: "/profile2.jpg",
+  },
 ]
 
 export default function Testimonials() {
@@ -68,8 +68,8 @@ export default function Testimonials() {
     }
 
     handleResize()
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
   }, [])
 
   const totalPages = Math.ceil(allTestimonials.length / cardsPerPage)
@@ -82,7 +82,6 @@ export default function Testimonials() {
     setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages)
   }
 
-  // Ensure current page is valid when switching screen sizes
   const validCurrentPage = currentPage >= totalPages ? 0 : currentPage
 
   const displayedTestimonials = allTestimonials.slice(
@@ -91,95 +90,93 @@ export default function Testimonials() {
   )
 
   return (
-    <section id="testimonials" className="bg-[#111111] text-white py-20 md:py-32 px-6 md:px-12 lg:px-16 overflow-hidden relative md:sticky md:top-0 h-auto md:min-h-screen flex flex-col justify-center border-t border-white/10 z-0">
-      <div className="max-w-[1400px] mx-auto w-full">
-
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-14 gap-6">
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#C8102E]" />
-              <span className="text-xs font-medium tracking-[0.06em] text-neutral-400">
-                Testimonials
-              </span>
-            </div>
-            <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight ${archivo.className}`}>
-              Kind words from{" "}
-              <RoughAnnotate
-                type="underline"
-                color="#C8102E"
-                strokeWidth={3.5}
-                padding={4}
-                delay={200}
-              >
-                colleagues
-              </RoughAnnotate>
-            </h2>
+    <section
+      id="testimonials"
+      className="bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F4F4F5] py-20 md:py-28 relative md:sticky md:top-0 h-auto md:min-h-screen flex flex-col justify-center border-t border-black/[0.08] dark:border-white/[0.08] z-0 transition-colors duration-300"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-12 w-full">
+        {/* Header: + Testimonials (Left 1/4) + Two-Tone Lead & Controls (Right 3/4) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start mb-12 md:mb-14">
+          <div className="md:col-span-3 pt-1">
+            <SectionLabel title="Testimonials" subtitle="Kind words" />
           </div>
 
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={prevPage}
-              className="btn-tactile w-11 h-11 rounded-full flex items-center justify-center active:scale-[0.97] cursor-pointer"
-              aria-label="Previous testimonials"
-            >
-              <PikaIcon icon={ChevronLeftIcon} size={18} className="text-neutral-200" />
-            </button>
-            <button
-              type="button"
-              onClick={nextPage}
-              className="btn-tactile w-11 h-11 rounded-full flex items-center justify-center active:scale-[0.97] cursor-pointer"
-              aria-label="Next testimonials"
-            >
-              <PikaIcon icon={ChevronRightIcon} size={18} className="text-neutral-200" />
-            </button>
+          <div className="md:col-span-9 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <TwoToneLead
+              primary="Kind words from colleagues and collaborators."
+              secondary="Notes from shipping fast-moving web and AI products together."
+              className="max-w-2xl"
+            />
+
+            <div className="flex gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={prevPage}
+                className="w-10 h-10 rounded-full border border-black/10 dark:border-white/15 bg-[#FAFAFA] dark:bg-[#141416] hover:bg-neutral-100 dark:hover:bg-[#1E1F24] flex items-center justify-center active:scale-[0.97] transition-colors cursor-pointer"
+                aria-label="Previous testimonials"
+              >
+                <PikaIcon icon={ChevronLeftIcon} size={18} className="text-[#111111] dark:text-neutral-200" />
+              </button>
+              <button
+                type="button"
+                onClick={nextPage}
+                className="w-10 h-10 rounded-full border border-black/10 dark:border-white/15 bg-[#FAFAFA] dark:bg-[#141416] hover:bg-neutral-100 dark:hover:bg-[#1E1F24] flex items-center justify-center active:scale-[0.97] transition-colors cursor-pointer"
+                aria-label="Next testimonials"
+              >
+                <PikaIcon icon={ChevronRightIcon} size={18} className="text-[#111111] dark:text-neutral-200" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Testimonial Cards */}
-        <div className="relative min-h-[260px]">
-          {mounted && (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={validCurrentPage + '-' + cardsPerPage}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
-              >
-                {displayedTestimonials.map((testimonial, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[#16171B] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] rounded-2xl p-6 md:p-8 flex flex-col justify-between h-full min-h-[220px]"
-                  >
-                    <p className="text-neutral-200 text-base md:text-lg leading-relaxed mb-6 md:mb-8">
-                      {testimonial.quote}
-                    </p>
+        {/* Testimonial Cards aligned to Right 3/4 rail */}
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-start-4 md:col-span-9 min-h-[220px]">
+            {mounted && (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={validCurrentPage + "-" + cardsPerPage}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5"
+                >
+                  {displayedTestimonials.map((testimonial, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-[#FAFAFA] dark:bg-[#141416] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between h-full min-h-[210px]"
+                    >
+                      <p className="text-[#262626] dark:text-neutral-200 text-sm md:text-[15px] leading-relaxed mb-6">
+                        {testimonial.quote}
+                      </p>
 
-                    <div className="flex items-center gap-3.5 mt-auto">
-                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-neutral-800 border border-white/10">
-                        <Image
-                          src={testimonial.image}
-                          alt={testimonial.name}
-                          width={40}
-                          height={40}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <h4 className="text-neutral-100 text-sm font-medium">{testimonial.name}</h4>
-                        <p className="text-neutral-400 text-xs mt-0.5">{testimonial.role}</p>
+                      <div className="flex items-center gap-3 mt-auto pt-4 border-t border-black/[0.06] dark:border-white/[0.06]">
+                        <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-neutral-200 dark:bg-neutral-800 border border-black/10 dark:border-white/10">
+                          <Image
+                            src={testimonial.image}
+                            alt={testimonial.name}
+                            width={36}
+                            height={36}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div>
+                          <h4 className="text-[#111111] dark:text-neutral-100 text-sm font-medium leading-tight">
+                            {testimonial.name}
+                          </h4>
+                          <p className="text-[#737373] dark:text-neutral-400 text-xs mt-0.5">
+                            {testimonial.role}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          )}
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
         </div>
-
       </div>
     </section>
   )

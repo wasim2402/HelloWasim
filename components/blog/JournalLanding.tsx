@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Archivo } from "next/font/google"
 import { PikaIcon } from "@pikaicons/react"
 import { ArrowLeftIcon } from "@pikaicons/core-free"
 import {
@@ -17,11 +16,6 @@ import { SearchField } from "@/components/base/search-field/search-field"
 import { Tab, TabList, Tabs } from "@/components/base/tabs/tabs"
 import { RoughAnnotate } from "@/components/ui/RoughAnnotate"
 import { BlogCard } from "./BlogCard"
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-})
 
 export function JournalLanding() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | BlogCategory>("All")
@@ -62,14 +56,14 @@ export function JournalLanding() {
   }, [selectedCategory, query])
 
   return (
-    <div className="dark [--color-accent-400:#55D6D0] [--color-accent-500:#55D6D0] [--color-accent-600:#55D6D0] [--color-accent-800:#134e4a] [--color-accent-900:#0d3331] [--color-tab-count-selected-background:rgba(85,214,208,0.16)] [--color-separator-border:#292929] [--color-border-button-default:#292929] [--color-border-button-group:#292929] [--color-background-primary-default:#151515] [--color-background-primary-hover:#1C1C1C] [--color-background-secondary-default:#111113] [--color-background-tertiary-default:#1C1C1C] [--color-text-primary:#F5F5F5] [--color-text-secondary:#A1A1A1] min-h-screen bg-[#050505] text-[#F5F5F5] pt-8 sm:pt-12 md:pt-14 pb-24 px-5 sm:px-8 md:px-12 lg:px-16 selection:bg-[#55D6D0] selection:text-[#050505]">
-      <div className="max-w-[1240px] mx-auto">
+    <div className="min-h-screen bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F5F5F5] pt-8 sm:pt-12 md:pt-14 pb-24 px-5 sm:px-8 md:px-12 lg:px-16 transition-colors duration-300 selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111]">
+      <div className="max-w-6xl mx-auto">
         {/* Top navigation */}
         <header className="flex flex-wrap items-center justify-between gap-4 pb-6">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] text-xs font-medium text-[#D4D4D8] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAFAFA] hover:bg-neutral-100 border border-black/10 text-xs font-medium text-[#111111] dark:bg-[#151515] dark:hover:bg-[#1C1C1C] dark:border-[#292929] dark:text-[#D4D4D8] dark:hover:text-white transition-colors"
             >
               <PikaIcon icon={ArrowLeftIcon} size={14} />
               Portfolio
@@ -84,15 +78,13 @@ export function JournalLanding() {
 
         <Divider />
 
-        {/* Editorial Hero — always immediately visible (no SSR opacity:0 hide) */}
+        {/* Editorial Hero */}
         <section className="pt-10 md:pt-12 pb-10 md:pb-12 space-y-5">
-          <h1
-            className={`text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-bold tracking-tight leading-[1.0] text-[#F5F5F5] max-w-4xl ${archivo.className}`}
-          >
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-medium tracking-[-0.03em] leading-[1.04] text-[#111111] dark:text-[#F5F5F5] max-w-4xl">
             Thoughts, experiments &amp;{" "}
             <RoughAnnotate
               type="underline"
-              color="#55D6D0"
+              color="#C8102E"
               strokeWidth={3}
               padding={4}
               delay={200}
@@ -102,7 +94,7 @@ export function JournalLanding() {
             .
           </h1>
 
-          <p className="text-base sm:text-lg text-[#A1A1A1] max-w-2xl leading-relaxed font-manrope">
+          <p className="text-base sm:text-lg text-[#737373] dark:text-[#A1A1A1] max-w-2xl leading-relaxed">
             Exploring engineering, artificial intelligence, product thinking and everything I learn while building.
           </p>
         </section>
@@ -152,11 +144,11 @@ export function JournalLanding() {
         {/* Articles Grid */}
         <main className="pt-8 md:pt-10 space-y-8">
           {filteredPosts.length === 0 ? (
-            <div className="rounded-2xl bg-[#151515] border border-[#292929] p-10 text-center space-y-4">
-              <p className="text-lg font-semibold text-[#F5F5F5]">
+            <div className="rounded-2xl bg-[#FAFAFA] dark:bg-[#151515] border border-black/[0.08] dark:border-[#292929] p-10 text-center space-y-4">
+              <p className="text-lg font-medium text-[#111111] dark:text-[#F5F5F5]">
                 No essays match your current filter.
               </p>
-              <p className="text-sm text-[#A1A1A1]">
+              <p className="text-sm text-[#737373] dark:text-[#A1A1A1]">
                 Try clearing the search query or switching back to all categories.
               </p>
               <div className="pt-2">

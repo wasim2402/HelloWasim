@@ -30,7 +30,7 @@ const outerSkills = [
 
 export default function FloatingSkills() {
     const { theme } = useTheme()
-    const isDark = theme === "dark" || theme === "blue"
+    const isDark = theme === "dark"
     const [isMobile, setIsMobile] = useState(false)
 
     useEffect(() => {

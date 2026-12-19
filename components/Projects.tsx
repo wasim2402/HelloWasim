@@ -7,6 +7,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { PikaIcon } from "@pikaicons/react"
 import { ExternalLinkSquareIcon, GithubIcon } from "@pikaicons/core-free"
+import { SectionLabel, TwoToneLead } from "./ui/SectionHeader"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,6 +25,7 @@ interface EditorialProject {
   githubUrl?: string
   previewKind: "autoform" | "agrisense" | "hellowasim" | "image"
   imageSrc?: string
+  wallpaperSrc: string
   domainLabel: string
 }
 
@@ -52,6 +54,7 @@ const SELECTED_PROJECTS: EditorialProject[] = [
     ],
     liveUrl: "https://autoformagent.com",
     previewKind: "autoform",
+    wallpaperSrc: "/wallpapers/fluted-studio.jpg",
     domainLabel: "autoformagent.com",
   },
   {
@@ -76,6 +79,7 @@ const SELECTED_PROJECTS: EditorialProject[] = [
     ],
     githubUrl: "https://github.com/wasim2402/AgriSense",
     previewKind: "agrisense",
+    wallpaperSrc: "/wallpapers/sunny-meadow.jpg",
     domainLabel: "github.com/wasim2402/AgriSense",
   },
   {
@@ -103,6 +107,7 @@ const SELECTED_PROJECTS: EditorialProject[] = [
     ],
     liveUrl: "https://hello-wasim.vercel.app",
     previewKind: "hellowasim",
+    wallpaperSrc: "/wallpapers/warm-dusk.jpg",
     domainLabel: "hello-wasim.vercel.app",
   },
 ]
@@ -127,6 +132,7 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/ShopX-MERN-Stack",
     previewKind: "image",
     imageSrc: "/shopx-project.png",
+    wallpaperSrc: "/wallpapers/sunny-meadow.jpg",
     domainLabel: "shopx-forntend.vercel.app",
   },
   {
@@ -148,6 +154,7 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/Chat-App",
     previewKind: "image",
     imageSrc: "/chat-app-project.png",
+    wallpaperSrc: "/wallpapers/fluted-studio.jpg",
     domainLabel: "chat-app-weld-gamma-64.vercel.app",
   },
   {
@@ -169,6 +176,7 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/Tic-Tac-Toe",
     previewKind: "image",
     imageSrc: "/tic-tac-toe-project.jpg",
+    wallpaperSrc: "/wallpapers/warm-dusk.jpg",
     domainLabel: "wasim2402.github.io/Tic-Tac-Toe",
   },
   {
@@ -190,6 +198,7 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/My_Portfolio",
     previewKind: "image",
     imageSrc: "/portfolio-project.png",
+    wallpaperSrc: "/wallpapers/fluted-studio.jpg",
     domainLabel: "wasim2402.github.io/My_Portfolio",
   },
   {
@@ -210,6 +219,7 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/HTML-and-CSS-projects/tree/main/AMAZON%20CLONE",
     previewKind: "image",
     imageSrc: "/amazon-project.png",
+    wallpaperSrc: "/wallpapers/sunny-meadow.jpg",
     domainLabel: "github.com/wasim2402/HTML-and-CSS-projects",
   },
   {
@@ -231,31 +241,17 @@ const REMAINING_PROJECTS: EditorialProject[] = [
     githubUrl: "https://github.com/wasim2402/Simple-Calculator",
     previewKind: "image",
     imageSrc: "/calculator-project.jpg",
+    wallpaperSrc: "/wallpapers/warm-dusk.jpg",
     domainLabel: "wasim2402.github.io/Simple-Calculator",
   },
 ]
 
 function ProjectPreview({ project }: { project: EditorialProject }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-[4px] border border-white/15 bg-[#181818]">
-      {/* Minimal Browser / Window Header Chrome */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#1B1B1B]">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-2 h-2 rounded-full bg-white/25" />
-          <span className="w-2 h-2 rounded-full bg-white/15" />
-          <span className="w-2 h-2 rounded-full bg-white/10" />
-        </div>
-        <span className="font-mono text-[10px] tracking-[0.14em] text-white/45 truncate max-w-[70%]">
-          {project.domainLabel}
-        </span>
-        <span className="font-bebas text-xs tracking-widest text-white/35">
-          {project.id}
-        </span>
-      </div>
-
+    <div className="relative w-full overflow-hidden rounded-xl border border-black/15 dark:border-white/15 bg-[#141414] shadow-[0_24px_56px_rgba(0,0,0,0.42)]">
       {/* Preview Body with gentle hover scale */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414]">
-        <div className="w-full h-full transition-transform duration-700 ease-out group-hover/preview:scale-[1.025]">
+        <div className="w-full h-full transition-transform duration-700 ease-out group-hover/preview:scale-[1.02]">
           {project.previewKind === "autoform" && (
             <div className="w-full h-full p-4 sm:p-5 lg:p-7 flex flex-col justify-between bg-[#141414] text-[#EAEAEA]">
               {/* Top Prompt Bar */}
@@ -519,38 +515,38 @@ function ProjectDetails({
   return (
     <div className="flex flex-col justify-between">
       {/* Top Metadata Labels */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/12 mb-5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/[0.08] dark:border-white/12 mb-5">
+        <span className="text-xs font-medium tracking-[0.04em] text-[#525252] dark:text-white/75">
           {project.category}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+        <span className="text-xs text-[#737373] dark:text-white/45">
           {project.statusLabel}
         </span>
       </div>
 
-      {/* Title & Bold Description */}
+      {/* Title & Description */}
       <h3
-        className={`font-manrope font-semibold tracking-tight text-white leading-[1.08] mb-4 ${
-          compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl lg:text-[42px]"
+        className={`font-semibold tracking-tight text-[#111111] dark:text-white leading-[1.1] mb-3 ${
+          compact ? "text-2xl sm:text-3xl" : "text-2xl sm:text-3xl lg:text-4xl"
         }`}
       >
         {project.title}
       </h3>
 
-      <p className="font-manrope text-base sm:text-lg font-medium text-white/85 leading-relaxed mb-6">
+      <p className="text-base sm:text-lg font-normal text-[#525252] dark:text-white/80 leading-relaxed mb-6">
         {project.description}
       </p>
 
       {/* Key Showcase Highlights */}
       <div className="mb-6">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 mb-2.5">
-          SCOPE &amp; HIGHLIGHTS
+        <span className="block text-xs font-medium text-[#737373] dark:text-white/45 mb-2.5">
+          Scope &amp; highlights
         </span>
-        <ul className="space-y-1.5 border-l border-white/15 pl-4">
+        <ul className="space-y-1.5 border-l border-black/15 dark:border-white/15 pl-4">
           {project.showcase.map((point) => (
             <li
               key={point}
-              className="font-manrope text-sm text-white/65 leading-relaxed"
+              className="text-sm text-[#525252] dark:text-white/65 leading-relaxed"
             >
               {point.replace(/\.$/, "")}
             </li>
@@ -560,14 +556,14 @@ function ProjectDetails({
 
       {/* Technology Tags */}
       <div className="mb-7">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 mb-2.5">
-          STACK &amp; FOCUS
+        <span className="block text-xs font-medium text-[#737373] dark:text-white/45 mb-2.5">
+          Stack &amp; focus
         </span>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-mono text-[11px] tracking-wide text-white/75 border border-white/15 px-2.5 py-1 rounded-[3px] bg-white/[0.02]"
+              className="text-xs text-[#262626] dark:text-white/75 border border-black/10 dark:border-white/15 px-2.5 py-1 rounded-md bg-white dark:bg-white/[0.03]"
             >
               {tech}
             </span>
@@ -576,19 +572,19 @@ function ProjectDetails({
       </div>
 
       {/* External Links */}
-      <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/12">
+      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-black/[0.08] dark:border-white/12">
         {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link inline-flex items-center gap-2.5 font-manrope text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-white border border-white/25 hover:border-white hover:bg-white hover:text-[#222222] px-5 py-3 rounded-[4px] transition-colors duration-300"
+            className="group/link inline-flex items-center gap-2 text-xs sm:text-sm font-medium bg-[#111111] hover:bg-[#262626] text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-[#111111] px-4 py-2.5 rounded-xl transition-colors duration-200"
           >
-            <span>Visit Website</span>
+            <span>Visit website</span>
             <PikaIcon
               icon={ExternalLinkSquareIcon}
-              size={15}
-              className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              size={14}
+              className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
             />
           </a>
         )}
@@ -598,13 +594,13 @@ function ProjectDetails({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link inline-flex items-center gap-2.5 font-manrope text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-white border border-white/25 hover:border-white hover:bg-white hover:text-[#222222] px-5 py-3 rounded-[4px] transition-colors duration-300"
+            className="group/link inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111111] dark:text-white border border-black/15 dark:border-white/20 hover:border-black/40 dark:hover:border-white/50 px-4 py-2.5 rounded-xl transition-colors duration-200"
           >
-            <PikaIcon icon={GithubIcon} size={15} />
+            <PikaIcon icon={GithubIcon} size={14} />
             <span>View on GitHub</span>
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover/link:translate-x-1"
+              className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5"
             >
               →
             </span>
@@ -742,7 +738,7 @@ export default function Projects() {
       ref={sectionRef}
       id="projects"
       aria-label="Selected Works"
-      className="bg-[#222222] text-[#F2F2F2] py-20 md:py-28 relative overflow-x-clip border-t border-white/10 font-manrope selection:bg-white selection:text-[#222222]"
+      className="bg-white dark:bg-[#0B0B0C] text-[#111111] dark:text-[#F4F4F5] py-20 md:py-28 relative overflow-x-clip border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300 selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111]"
     >
       <style>{`
         @media (min-width: 768px) {
@@ -752,54 +748,25 @@ export default function Projects() {
           }
         }
       `}</style>
-      <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14">
-        {/* Top Swiss Editorial Metadata Row */}
-        <div
-          data-swiss-rule
-          className="h-[1px] w-full bg-white/15 mb-5"
-        />
+      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 md:px-12">
+        {/* Section Header: + Works (Left 1/4) + Two-Tone Lead (Right 3/4) */}
+        <header className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start mb-14 md:mb-20">
+          <div className="md:col-span-3 pt-1">
+            <SectionLabel title="Works" subtitle="Selected projects" />
+          </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 pb-6 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">
-          <div>
-            <span className="block text-white/40 mb-1">PROJECT NO.</span>
-            <span className="font-semibold text-white/85">
-              {showAll ? "01 — 09" : "01 — 03"}
-            </span>
+          <div className="md:col-span-9">
+            <TwoToneLead
+              primary="A showcase of shipped projects and research."
+              secondary="Focusing on intuitive design, AI automation, and reliable engineering."
+              className="max-w-3xl"
+            />
           </div>
-          <div>
-            <span className="block text-white/40 mb-1">EXPERTISE</span>
-            <span className="font-semibold text-white/85">WEB · AI · RESEARCH</span>
-          </div>
-          <div>
-            <span className="block text-white/40 mb-1">CATEGORY</span>
-            <span className="font-semibold text-white/85">SELECTED ARCHIVE</span>
-          </div>
-          <div>
-            <span className="block text-white/40 mb-1">YEAR</span>
-            <span className="font-semibold text-white/85">2024 — PRESENT</span>
-          </div>
-        </div>
-
-        <div
-          data-swiss-rule
-          className="h-[1px] w-full bg-white/15 mb-12 md:mb-16"
-        />
-
-        {/* Section Introduction */}
-        <header className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h2 className="font-manrope text-xs sm:text-sm font-bold tracking-[0.28em] uppercase text-white/90">
-              SELECTED WORKS
-            </h2>
-          </div>
-          <p className="font-manrope text-sm sm:text-base md:text-lg text-white/60 max-w-md leading-relaxed">
-            A collection of ideas, experiments and things I&apos;ve brought to life.
-          </p>
         </header>
 
         {/* Desktop / Tablet Split Layout: Sticky Left Project Copy + Right Stacked Visuals */}
-        <div className="hidden md:grid md:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT COLUMN: Sticky Project Information (updates dynamically per active stacked visual) */}
+        <div className="hidden md:grid md:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* LEFT COLUMN: Sticky Project Information */}
           <div className="md:col-span-5 md:sticky md:top-28 md:self-start pt-2">
             {/* Project Index Tabs */}
             <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -812,10 +779,10 @@ export default function Projects() {
                     onClick={() => scrollToProject(idx)}
                     aria-label={`Jump to project ${proj.id}: ${proj.title}`}
                     aria-current={isActive ? "step" : undefined}
-                    className={`font-mono text-[11px] px-2.5 py-1 rounded-[4px] border transition-[background-color,border-color,color] duration-150 cursor-pointer ${
+                    className={`text-xs px-2.5 py-1 rounded-md border tabular-nums transition-[background-color,border-color,color] duration-150 cursor-pointer ${
                       isActive
-                        ? "border-white bg-white text-[#222222] font-semibold"
-                        : "border-white/15 text-white/50 hover:text-white hover:border-white/35"
+                        ? "border-[#111111] bg-[#111111] text-white dark:border-white dark:bg-white dark:text-[#111111] font-medium"
+                        : "border-black/10 text-[#737373] hover:text-[#111111] hover:border-black/25 dark:border-white/15 dark:text-white/50 dark:hover:text-white dark:hover:border-white/35"
                     }`}
                   >
                     {proj.id}
@@ -837,10 +804,9 @@ export default function Projects() {
             </AnimatePresence>
           </div>
 
-          {/* RIGHT COLUMN: Stacked Visual Sheets (each card stacks on top of the previous) */}
+          {/* RIGHT COLUMN: Stacked Wallpaper Showcase Cards */}
           <div className="md:col-span-7 flex flex-col">
             {visibleProjects.map((project, index) => {
-              const totalCountLabel = showAll ? "09" : project.total
               const isLast = index === visibleProjects.length - 1
               const stackTopPx = 92 + Math.min(index * 10, 40)
 
@@ -857,39 +823,32 @@ export default function Projects() {
                       zIndex: 10 + index,
                     } as React.CSSProperties
                   }
-                  className={`project-stack-card relative origin-top will-change-transform rounded-lg border border-white/15 shadow-[0_-20px_50px_rgba(0,0,0,0.45)] p-5 lg:p-7 ${
-                    index % 2 === 0 ? "bg-[#1C1C1C]" : "bg-[#242424]"
-                  } ${isLast ? "mb-0" : "mb-[26vh]"}`}
+                  className={`project-stack-card relative origin-top will-change-transform rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/12 shadow-[0_16px_44px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_54px_rgba(0,0,0,0.5)] ${
+                    isLast ? "mb-0" : "mb-[24vh]"
+                  }`}
                 >
-                  {/* Oversized Condensed Bebas Neue Index */}
-                  <div className="flex items-baseline justify-between gap-4 mb-4 select-none">
-                    <div className="flex items-baseline gap-3">
-                      <span
-                        className="font-bebas leading-[0.82] tracking-tight text-[#F3F3F3]"
-                        style={{ fontSize: "clamp(3.75rem, 6.8vw, 6.25rem)" }}
-                      >
-                        {project.id}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block w-[1.5px] h-9 lg:h-12 bg-white/30 rotate-[20deg] -translate-y-1.5"
-                      />
-                      <span
-                        className="font-bebas leading-[0.82] tracking-tight text-white/30"
-                        style={{ fontSize: "clamp(1.75rem, 3vw, 3rem)" }}
-                      >
-                        {totalCountLabel}
-                      </span>
+                  {/* Wallpaper backdrop */}
+                  <Image
+                    src={project.wallpaperSrc}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                    priority={index === 0}
+                  />
+
+                  {/* Floating Project pill overlapping preview top-left corner */}
+                  <div className="relative z-20 p-6 sm:p-9 lg:p-11">
+                    <div className="relative z-30 -ml-2 sm:-ml-3 -mb-3 sm:-mb-4 inline-flex items-center gap-2 rounded-full bg-[#18191D]/95 backdrop-blur-sm border border-white/15 px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-white shadow-lg w-fit">
+                      <span className="w-2 h-2 rounded-full bg-[#84CC16]" />
+                      <span className="tabular-nums">Project {project.id}</span>
                     </div>
 
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 truncate">
-                      {project.title}
-                    </span>
-                  </div>
-
-                  {/* Large Application Preview Frame */}
-                  <div className="group/preview">
-                    <ProjectPreview project={project} />
+                    {/* Framed Application Preview */}
+                    <div className="group/preview">
+                      <ProjectPreview project={project} />
+                    </div>
                   </div>
                 </article>
               )
@@ -897,36 +856,33 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Mobile Vertical Layout (< 768px): Each project visual + details together cleanly */}
+        {/* Mobile Vertical Layout (< 768px) */}
         <div className="flex md:hidden flex-col gap-12">
           {visibleProjects.map((project) => {
-            const totalCountLabel = showAll ? "09" : project.total
             return (
               <article
                 key={`mobile-${project.id}`}
-                className="flex flex-col gap-6 pt-8 border-t border-white/15"
+                className="flex flex-col gap-6 pt-8 border-t border-black/[0.08] dark:border-white/15"
               >
-                <div className="flex items-baseline gap-3 select-none">
-                  <span
-                    className="font-bebas leading-[0.82] tracking-tight text-[#F3F3F3]"
-                    style={{ fontSize: "clamp(4rem, 16vw, 5.25rem)" }}
-                  >
-                    {project.id}
-                  </span>
-                  <span
+                <div className="relative rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+                  <Image
+                    src={project.wallpaperSrc}
+                    alt=""
                     aria-hidden="true"
-                    className="inline-block w-[1.5px] h-10 bg-white/30 rotate-[20deg] -translate-y-1.5"
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
                   />
-                  <span
-                    className="font-bebas leading-[0.82] tracking-tight text-white/30"
-                    style={{ fontSize: "clamp(2rem, 8vw, 2.75rem)" }}
-                  >
-                    {totalCountLabel}
-                  </span>
-                </div>
+                  <div className="relative z-20 p-5 sm:p-7">
+                    <div className="relative z-30 -ml-1.5 -mb-3 inline-flex items-center gap-2 rounded-full bg-[#18191D]/95 backdrop-blur-sm border border-white/15 px-3 py-1 text-xs font-medium text-white shadow-md w-fit">
+                      <span className="w-2 h-2 rounded-full bg-[#84CC16]" />
+                      <span className="tabular-nums">Project {project.id}</span>
+                    </div>
 
-                <div className="group/preview">
-                  <ProjectPreview project={project} />
+                    <div className="group/preview">
+                      <ProjectPreview project={project} />
+                    </div>
+                  </div>
                 </div>
 
                 <ProjectDetails project={project} compact />
@@ -935,24 +891,24 @@ export default function Projects() {
           })}
         </div>
 
-        {/* View More / Show Less Toggle (sits cleanly above the stack after the last card) */}
-        <div className="relative z-30 bg-[#222222] border-t border-white/15 mt-12 md:mt-16 pt-8 md:pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
+        {/* View More / Show Less Toggle */}
+        <div className="relative z-30 bg-white dark:bg-[#0B0B0C] border-t border-black/[0.08] dark:border-white/[0.08] mt-12 md:mt-16 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <span className="text-xs font-medium text-[#737373] dark:text-white/50 tabular-nums">
             {showAll
-              ? "SHOWING ALL 09 ARCHIVED WORKS"
-              : `SHOWING 03 OF 09 WORKS · +0${REMAINING_PROJECTS.length} MORE`}
+              ? "Showing all 09 works"
+              : `Showing 03 of 09 works · +0${REMAINING_PROJECTS.length} more`}
           </span>
 
           <button
             type="button"
             onClick={handleToggleViewMore}
             aria-expanded={showAll}
-            className="group/more inline-flex items-center gap-3 font-manrope text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-white border border-white/25 hover:border-white hover:bg-white hover:text-[#222222] px-6 py-3.5 rounded-[4px] transition-colors duration-300 cursor-pointer"
+            className="group/more inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#111111] dark:text-white border border-black/15 dark:border-white/20 hover:border-black/40 dark:hover:border-white/50 px-5 py-2.5 rounded-xl transition-colors duration-200 cursor-pointer"
           >
-            <span>{showAll ? "Show Less" : "View More"}</span>
+            <span>{showAll ? "Show less" : "View more"}</span>
             <span
               aria-hidden="true"
-              className="font-mono text-xs text-white/55 group-hover/more:text-[#222222]/70 transition-colors"
+              className="text-xs text-[#737373] dark:text-white/55 tabular-nums"
             >
               {showAll ? "↑" : `+0${REMAINING_PROJECTS.length}`}
             </span>

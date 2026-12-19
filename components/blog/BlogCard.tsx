@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Archivo } from "next/font/google"
 import { PikaIcon } from "@pikaicons/react"
 import { ArrowRightIcon, ClockIcon } from "@pikaicons/core-free"
 import { CATEGORY_ACCENTS, type BlogPost } from "@/lib/blog"
@@ -11,11 +10,6 @@ import { Counter } from "@/components/base/badges/counter"
 import { StatusDot } from "@/components/base/badges/status-dot"
 import { Divider } from "@/components/base/divider/divider"
 import { ArticleVisual } from "./ArticleVisual"
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-})
 
 interface BlogCardProps {
   post: BlogPost
@@ -32,7 +26,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
       <article className="group">
         <Link
           href={`/blog/${post.slug}`}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/20 p-5 sm:p-7 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-black/[0.08] hover:border-black/20 dark:bg-[#151515] dark:hover:bg-[#1C1C1C] dark:border-[#292929] dark:hover:border-white/20 p-5 sm:p-7 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]"
         >
           <div className="lg:col-span-6">
             <ArticleVisual
@@ -66,13 +60,11 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
                 </span>
               </div>
 
-              <h2
-                className={`text-2xl sm:text-3xl md:text-[34px] font-semibold leading-[1.14] tracking-tight text-[#F5F5F5] group-hover:text-white transition-colors ${archivo.className}`}
-              >
+              <h2 className="text-2xl sm:text-3xl md:text-[34px] font-medium leading-[1.14] tracking-tight text-[#111111] dark:text-[#F5F5F5] group-hover:text-black dark:group-hover:text-white transition-colors">
                 {post.title}
               </h2>
 
-              <p className="text-sm sm:text-base text-[#A1A1A1] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#737373] dark:text-[#A1A1A1] leading-relaxed">
                 {post.excerpt}
               </p>
             </div>
@@ -114,7 +106,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
     <article className="group h-full">
       <Link
         href={`/blog/${post.slug}`}
-        className="flex flex-col h-full rounded-2xl bg-[#151515] hover:bg-[#1C1C1C] border border-[#292929] hover:border-white/20 p-4 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55D6D0]"
+        className="flex flex-col h-full rounded-2xl bg-[#FAFAFA] hover:bg-neutral-100 border border-black/[0.08] hover:border-black/20 dark:bg-[#151515] dark:hover:bg-[#1C1C1C] dark:border-[#292929] dark:hover:border-white/20 p-4 transition-[background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]"
       >
         <ArticleVisual kind={post.visualKind} accent={post.accent} variant="card" />
 
@@ -124,27 +116,25 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
               <Chip
                 variant="caption"
                 color={chipColor}
-                className="font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 border border-white/10"
+                className="text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border border-black/10 dark:border-white/10"
               >
                 {post.category}
               </Chip>
               <div className="flex items-center gap-1.5">
-                <Counter color="neutral" className="font-mono text-[10px]">
+                <Counter color="neutral" className="text-[10px]">
                   {post.number}
                 </Counter>
-                <span className="text-[11px] font-mono text-[#A1A1A1]">
+                <span className="text-[11px] text-[#737373] dark:text-[#A1A1A1]">
                   {post.readTime}
                 </span>
               </div>
             </div>
 
-            <h2
-              className={`text-base sm:text-lg font-semibold leading-snug tracking-tight text-[#F5F5F5] group-hover:text-white transition-colors ${archivo.className}`}
-            >
+            <h2 className="text-base sm:text-lg font-medium leading-snug tracking-tight text-[#111111] dark:text-[#F5F5F5] group-hover:text-black dark:group-hover:text-white transition-colors">
               {post.title}
             </h2>
 
-            <p className="text-xs sm:text-[13px] text-[#A1A1A1] leading-relaxed line-clamp-2">
+            <p className="text-xs sm:text-[13px] text-[#737373] dark:text-[#A1A1A1] leading-relaxed line-clamp-2">
               {post.excerpt}
             </p>
           </div>
@@ -152,10 +142,10 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
           <div className="space-y-2.5">
             <Divider />
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-mono text-[#888]">
+              <span className="text-[11px] text-[#737373] dark:text-[#888]">
                 {post.date}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5F5F5] group-hover:text-[#55D6D0] transition-colors">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111] dark:text-[#F5F5F5] transition-colors">
                 Read
                 <PikaIcon
                   icon={ArrowRightIcon}

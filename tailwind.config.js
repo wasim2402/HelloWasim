@@ -47,11 +47,11 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "monospace"],
-        playfair: ["var(--font-playfair)", "serif"],
-        instrument: ["var(--font-instrument)", "serif"],
-        bebas: ['"Bebas Neue"', "sans-serif"],
-        manrope: ['"Manrope"', "sans-serif"],
+        mono: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        playfair: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        instrument: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        bebas: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        manrope: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
       },
       screens: {
         xs: "475px",
