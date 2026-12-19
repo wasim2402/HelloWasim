@@ -64,39 +64,27 @@ export default function Skills() {
       </div>
 
       {/* Scroll-driven Skill Rows */}
-      <div className="w-[200%] -ml-[50%] flex flex-col gap-4 md:gap-5 pb-4 -rotate-[3deg] origin-center relative z-10">
-        <motion.div className="flex gap-3 md:gap-4 w-max px-4" style={{ x: x1 }}>
-          {row1.map((skill, i) => (
-            <div
-              key={`r1-${i}`}
-              className="px-5 py-2 md:px-7 md:py-3 rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#141416] text-[#111111] dark:text-[#E4E4E7] text-xs md:text-sm lg:text-base font-medium whitespace-nowrap flex items-center justify-center hover:border-black/25 dark:hover:border-white/25 transition-colors"
-            >
-              {skill}
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div className="flex gap-3 md:gap-4 w-max px-4" style={{ x: x2 }}>
-          {row2.map((skill, i) => (
-            <div
-              key={`r2-${i}`}
-              className="px-5 py-2 md:px-7 md:py-3 rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#141416] text-[#111111] dark:text-[#E4E4E7] text-xs md:text-sm lg:text-base font-medium whitespace-nowrap flex items-center justify-center hover:border-black/25 dark:hover:border-white/25 transition-colors"
-            >
-              {skill}
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div className="flex gap-3 md:gap-4 w-max px-4" style={{ x: x3 }}>
-          {row3.map((skill, i) => (
-            <div
-              key={`r3-${i}`}
-              className="px-5 py-2 md:px-7 md:py-3 rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#141416] text-[#111111] dark:text-[#E4E4E7] text-xs md:text-sm lg:text-base font-medium whitespace-nowrap flex items-center justify-center hover:border-black/25 dark:hover:border-white/25 transition-colors"
-            >
-              {skill}
-            </div>
-          ))}
-        </motion.div>
+      <div className="w-[200%] -ml-[50%] flex flex-col gap-2.5 sm:gap-3 md:gap-5 pb-4 -rotate-[3deg] origin-center relative z-10">
+        {[
+          { items: row1, x: x1, key: "r1" },
+          { items: row2, x: x2, key: "r2" },
+          { items: row3, x: x3, key: "r3" },
+        ].map((row) => (
+          <motion.div
+            key={row.key}
+            className="flex gap-2 sm:gap-3 md:gap-4 w-max px-4"
+            style={{ x: row.x }}
+          >
+            {row.items.map((skill, i) => (
+              <div
+                key={`${row.key}-${i}`}
+                className="px-3 py-1.5 sm:px-5 sm:py-2 md:px-7 md:py-3 rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFA] dark:bg-[#141416] text-[#111111] dark:text-[#E4E4E7] text-[11px] sm:text-xs md:text-sm lg:text-base font-medium whitespace-nowrap flex items-center justify-center hover:border-black/25 dark:hover:border-white/25 transition-colors"
+              >
+                {skill}
+              </div>
+            ))}
+          </motion.div>
+        ))}
       </div>
     </section>
   )

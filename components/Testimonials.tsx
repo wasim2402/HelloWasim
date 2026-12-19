@@ -13,42 +13,42 @@ const allTestimonials = [
       "Clean component boundaries and quick iteration. Wasim picks up ambiguous product specs and turns them into shippable UI without extra hand-holding.",
     name: "Engineering Lead",
     role: "Product Team",
-    image: "/profile.jpg",
+    image: "/testimonials/avatar-1.jpg",
   },
   {
     quote:
       "Responsive across mobile breakpoints and careful with keyboard accessibility and state edge cases from the start.",
     name: "Frontend Partner",
     role: "Design Collaboration",
-    image: "/profile2.jpg",
+    image: "/testimonials/avatar-2.jpg",
   },
   {
     quote:
       "Dependable on tight release cycles—keeps bundle overhead low while delivering thoughtful motion and smooth interactions.",
     name: "Full-Stack Peer",
     role: "Engineering Sprint",
-    image: "/profile.jpg",
+    image: "/testimonials/avatar-3.jpg",
   },
   {
     quote:
       "Turns rough Figma frames into clean React and Next.js primitives that the rest of the codebase can extend cleanly.",
     name: "UI/UX Designer",
     role: "Product Design",
-    image: "/profile2.jpg",
+    image: "/testimonials/avatar-4.jpg",
   },
   {
     quote:
       "Brings strong visual judgment paired with pragmatic TypeScript and API integration skills across the stack.",
     name: "Tech Collaborator",
     role: "Web Architecture",
-    image: "/profile.jpg",
+    image: "/testimonials/avatar-5.jpg",
   },
   {
     quote:
       "Calm under release pressure, documents edge cases clearly, and ships polished interfaces users immediately understand.",
     name: "Project Mentor",
     role: "Engineering Review",
-    image: "/profile2.jpg",
+    image: "/testimonials/avatar-6.jpg",
   },
 ]
 

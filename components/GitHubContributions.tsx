@@ -156,20 +156,20 @@ export default function GitHubContributions() {
     return result
   }, [data])
 
-  // 2. Month label positions across columns (spaced with at least 3 weeks minimum gap to prevent overlap)
-  const monthLabels = useMemo(() => {
-    if (weeks.length === 0) return []
+  // Build non-overlapping month labels for any contiguous slice of weeks
+  const buildMonthLabels = useCallback((weekSlice: (DayContribution | null)[][], minGapCols = 3) => {
+    if (weekSlice.length === 0) return []
     const months: { month: string; colIndex: number }[] = []
     let lastMonth = -1
 
-    weeks.forEach((week, colIdx) => {
+    weekSlice.forEach((week, colIdx) => {
       const firstValidDay = week.find((d) => d !== null)
       if (firstValidDay) {
         const d = new Date(firstValidDay.date + "T00:00:00")
         const monthIdx = d.getMonth()
         if (
           monthIdx !== lastMonth &&
-          (months.length === 0 || colIdx - months[months.length - 1].colIndex >= 3)
+          (months.length === 0 || colIdx - months[months.length - 1].colIndex >= minGapCols)
         ) {
           lastMonth = monthIdx
           months.push({
@@ -181,7 +181,15 @@ export default function GitHubContributions() {
     })
 
     return months
-  }, [weeks])
+  }, [])
+
+  // 2. Month label positions: full year on tablet/desktop, recent 26 weeks (~6 months) on mobile
+  const mobileWeeks = useMemo(() => weeks.slice(-26), [weeks])
+  const monthLabels = useMemo(() => buildMonthLabels(weeks, 3), [weeks, buildMonthLabels])
+  const mobileMonthLabels = useMemo(
+    () => buildMonthLabels(mobileWeeks, 3),
+    [mobileWeeks, buildMonthLabels]
+  )
 
   // 3. Derived Statistics
   const stats = useMemo(() => {
@@ -268,6 +276,104 @@ export default function GitHubContributions() {
       year: "numeric",
     })
   }
+
+  const renderHeatmapGrid = (
+    displayWeeks: (DayContribution | null)[][],
+    labels: { month: string; colIndex: number }[],
+    gapClass: string
+  ) => (
+    <div className="w-full pb-2 pt-1 select-none">
+      {/* Month Labels Header */}
+      <div className="flex gap-1.5 sm:gap-2 mb-1.5">
+        <div className="w-6 flex-shrink-0" />
+        <div
+          className={`flex-1 min-w-0 grid ${gapClass} h-4 relative`}
+          style={{
+            gridTemplateColumns: `repeat(${displayWeeks.length}, minmax(0, 1fr))`,
+          }}
+        >
+          {labels.map(({ month, colIndex }, idx) => (
+            <span
+              key={idx}
+              className="text-[10px] text-[#737373] dark:text-neutral-400 whitespace-nowrap overflow-visible pointer-events-none"
+              style={{
+                gridColumnStart: colIndex + 1,
+              }}
+            >
+              {month}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Heatmap Matrix — grid determines height so cells stay exact 1:1 squares */}
+      <div className="flex gap-1.5 sm:gap-2 items-stretch">
+        <div className="relative w-6 flex-shrink-0">
+          <div className="absolute inset-0 grid grid-rows-7 items-center text-[9px] sm:text-[10px] text-[#737373] dark:text-neutral-500 leading-none pointer-events-none">
+            <span className="opacity-0">Sun</span>
+            <span>Mon</span>
+            <span className="opacity-0">Tue</span>
+            <span>Wed</span>
+            <span className="opacity-0">Thu</span>
+            <span>Fri</span>
+            <span className="opacity-0">Sat</span>
+          </div>
+        </div>
+
+        <div
+          className={`flex-1 min-w-0 grid ${gapClass}`}
+          style={{
+            gridTemplateColumns: `repeat(${displayWeeks.length}, minmax(0, 1fr))`,
+          }}
+        >
+          {displayWeeks.map((week, colIdx) => (
+            <div key={colIdx} className={`grid grid-rows-7 ${gapClass}`}>
+              {week.map((day, rowIdx) => {
+                if (!day) {
+                  return (
+                    <div
+                      key={rowIdx}
+                      className="w-full aspect-square opacity-0 pointer-events-none"
+                    />
+                  )
+                }
+
+                return (
+                  <div
+                    key={day.date}
+                    onMouseEnter={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect()
+                      setHoveredCell({
+                        day,
+                        x: rect.left + rect.width / 2,
+                        y: rect.top,
+                      })
+                    }}
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect()
+                      setHoveredCell((prev) =>
+                        prev?.day.date === day.date
+                          ? null
+                          : {
+                              day,
+                              x: rect.left + rect.width / 2,
+                              y: rect.top,
+                            }
+                      )
+                    }}
+                    onMouseLeave={() => setHoveredCell(null)}
+                    className={`w-full aspect-square rounded-[2px] cursor-pointer transition-[border-color,opacity] duration-150 hover:border-black/60 dark:hover:border-white/75 ${getCellColor(
+                      day.level
+                    )}`}
+                  />
+                )
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 
   return (
     <section
@@ -402,86 +508,15 @@ export default function GitHubContributions() {
                 </a>
               </div>
             ) : (
-              <div className="relative">
-                <div className="w-full pb-2 pt-1 select-none">
-                  {/* Month Labels Header */}
-                  <div className="flex gap-1.5 sm:gap-2 mb-1.5">
-                    <div className="w-5 sm:w-6 flex-shrink-0" />
-                    <div
-                      className="flex-1 min-w-0 grid gap-[1.5px] sm:gap-[2px] md:gap-[2.5px] h-4 relative"
-                      style={{
-                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-                      }}
-                    >
-                      {monthLabels.map(({ month, colIndex }, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[9px] sm:text-[10px] text-[#737373] dark:text-neutral-400 whitespace-nowrap overflow-visible pointer-events-none"
-                          style={{
-                            gridColumnStart: colIndex + 1,
-                          }}
-                        >
-                          {month}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+              <div className="relative" onMouseLeave={() => setHoveredCell(null)}>
+                {/* Mobile (< 640px): last 26 weeks (~6 months) so squares stay crisp & readable without horizontal scroll */}
+                <div className="block sm:hidden">
+                  {renderHeatmapGrid(mobileWeeks, mobileMonthLabels, "gap-[3px]")}
+                </div>
 
-                  {/* Heatmap Matrix — fluid 100% fit with zero horizontal scroll */}
-                  <div className="flex gap-1.5 sm:gap-2 items-stretch">
-                    <div className="grid grid-rows-7 gap-[1.5px] sm:gap-[2px] md:gap-[2.5px] items-center text-[9px] sm:text-[10px] text-[#737373] dark:text-neutral-500 w-5 sm:w-6 flex-shrink-0 leading-none">
-                      <span className="opacity-0">Sun</span>
-                      <span>Mon</span>
-                      <span className="opacity-0">Tue</span>
-                      <span>Wed</span>
-                      <span className="opacity-0">Thu</span>
-                      <span>Fri</span>
-                      <span className="opacity-0">Sat</span>
-                    </div>
-
-                    <div
-                      className="flex-1 min-w-0 grid gap-[1.5px] sm:gap-[2px] md:gap-[2.5px]"
-                      style={{
-                        gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
-                      }}
-                    >
-                      {weeks.map((week, colIdx) => (
-                        <div
-                          key={colIdx}
-                          className="grid grid-rows-7 gap-[1.5px] sm:gap-[2px] md:gap-[2.5px]"
-                        >
-                          {week.map((day, rowIdx) => {
-                            if (!day) {
-                              return (
-                                <div
-                                  key={rowIdx}
-                                  className="w-full aspect-square opacity-0 pointer-events-none"
-                                />
-                              )
-                            }
-
-                            return (
-                              <div
-                                key={day.date}
-                                onMouseEnter={(e) => {
-                                  const rect = e.currentTarget.getBoundingClientRect()
-                                  setHoveredCell({
-                                    day,
-                                    x: rect.left + rect.width / 2,
-                                    y: rect.top,
-                                  })
-                                }}
-                                onMouseLeave={() => setHoveredCell(null)}
-                                className={`w-full aspect-square rounded-[2px] cursor-pointer transition-[border-color,opacity] duration-150 hover:border-black/60 dark:hover:border-white/75 ${getCellColor(
-                                  day.level
-                                )}`}
-                              />
-                            )
-                          })}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                {/* Tablet & Desktop (>= 640px): full 53-week year */}
+                <div className="hidden sm:block">
+                  {renderHeatmapGrid(weeks, monthLabels, "gap-[2px] md:gap-[2.5px]")}
                 </div>
 
                 {/* Floating Tooltip */}
@@ -489,7 +524,7 @@ export default function GitHubContributions() {
                   <div
                     className="fixed z-[10000] pointer-events-none -translate-x-1/2 -translate-y-full pb-2.5"
                     style={{
-                      left: hoveredCell.x,
+                      left: `clamp(90px, ${hoveredCell.x}px, calc(100vw - 90px))`,
                       top: hoveredCell.y,
                     }}
                   >
@@ -509,17 +544,22 @@ export default function GitHubContributions() {
                 )}
 
                 {/* Legend */}
-                <div className="flex items-center justify-end gap-2 mt-3 text-xs text-[#737373] dark:text-neutral-400">
-                  <span>Less</span>
-                  <div className="flex gap-1 items-center">
-                    {LEVEL_COLORS.map((colorClass, idx) => (
-                      <span
-                        key={idx}
-                        className={`w-2.5 h-2.5 rounded-[2px] ${colorClass}`}
-                      />
-                    ))}
+                <div className="flex items-center justify-between sm:justify-end gap-2 mt-3 text-xs text-[#737373] dark:text-neutral-400">
+                  <span className="sm:hidden text-[11px] text-[#737373] dark:text-neutral-500">
+                    Last 6 months
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span>Less</span>
+                    <div className="flex gap-1 items-center">
+                      {LEVEL_COLORS.map((colorClass, idx) => (
+                        <span
+                          key={idx}
+                          className={`w-2.5 h-2.5 rounded-[2px] ${colorClass}`}
+                        />
+                      ))}
+                    </div>
+                    <span>More</span>
                   </div>
-                  <span>More</span>
                 </div>
               </div>
             )}

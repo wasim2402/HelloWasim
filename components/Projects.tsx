@@ -53,7 +53,8 @@ const SELECTED_PROJECTS: EditorialProject[] = [
       "Airtable",
     ],
     liveUrl: "https://autoformagent.com",
-    previewKind: "autoform",
+    previewKind: "image",
+    imageSrc: "/autoformagent-project.jpg",
     wallpaperSrc: "/wallpapers/fluted-studio.jpg",
     domainLabel: "autoformagent.com",
   },
@@ -247,10 +248,15 @@ const REMAINING_PROJECTS: EditorialProject[] = [
 ]
 
 function ProjectPreview({ project }: { project: EditorialProject }) {
+  const isFullScreenshot = project.id === "01"
   return (
     <div className="relative w-full overflow-hidden rounded-xl border border-black/15 dark:border-white/15 bg-[#141414] shadow-[0_24px_56px_rgba(0,0,0,0.42)]">
       {/* Preview Body with gentle hover scale */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414]">
+      <div
+        className={`relative w-full overflow-hidden ${
+          isFullScreenshot ? "aspect-[1692/887] bg-white" : "aspect-[16/10] bg-[#141414]"
+        }`}
+      >
         <div className="w-full h-full transition-transform duration-700 ease-out group-hover/preview:scale-[1.02]">
           {project.previewKind === "autoform" && (
             <div className="w-full h-full p-4 sm:p-5 lg:p-7 flex flex-col justify-between bg-[#141414] text-[#EAEAEA]">
@@ -489,13 +495,13 @@ function ProjectPreview({ project }: { project: EditorialProject }) {
           )}
 
           {project.previewKind === "image" && project.imageSrc && (
-            <div className="relative w-full h-full bg-[#141414]">
+            <div className={`relative w-full h-full ${isFullScreenshot ? "bg-white" : "bg-[#141414]"}`}>
               <Image
                 src={project.imageSrc}
                 alt={`${project.title} preview`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
+                className={isFullScreenshot ? "object-contain" : "object-cover object-top"}
               />
             </div>
           )}
@@ -614,24 +620,47 @@ function ProjectDetails({
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
   const rightCardRefs = useRef<(HTMLElement | null)[]>([])
+  const mobileSliderRef = useRef<HTMLDivElement>(null)
   const [showAll, setShowAll] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [mobileActiveIndex, setMobileActiveIndex] = useState(0)
 
   const visibleProjects = showAll
     ? [...SELECTED_PROJECTS, ...REMAINING_PROJECTS]
     : SELECTED_PROJECTS
 
   const safeActiveIndex = Math.min(activeIndex, visibleProjects.length - 1)
+  const safeMobileIndex = Math.min(mobileActiveIndex, visibleProjects.length - 1)
   const activeProject = visibleProjects[safeActiveIndex]
 
   const handleToggleViewMore = () => {
     setShowAll((prev) => {
-      if (prev) setActiveIndex((idx) => Math.min(idx, SELECTED_PROJECTS.length - 1))
+      if (prev) {
+        setActiveIndex((idx) => Math.min(idx, SELECTED_PROJECTS.length - 1))
+        setMobileActiveIndex((idx) => Math.min(idx, SELECTED_PROJECTS.length - 1))
+      }
       return !prev
     })
     setTimeout(() => {
       ScrollTrigger.refresh()
     }, 120)
+  }
+
+  const scrollMobileToProject = (index: number) => {
+    const slider = mobileSliderRef.current
+    if (!slider) return
+    const clamped = Math.max(0, Math.min(index, visibleProjects.length - 1))
+    const targetLeft = clamped * slider.clientWidth
+    slider.scrollTo({ left: targetLeft, behavior: "smooth" })
+    setMobileActiveIndex(clamped)
+  }
+
+  const handleMobileScroll = () => {
+    const slider = mobileSliderRef.current
+    if (!slider || slider.clientWidth === 0) return
+    const nextIdx = Math.round(slider.scrollLeft / slider.clientWidth)
+    const clamped = Math.max(0, Math.min(nextIdx, visibleProjects.length - 1))
+    setMobileActiveIndex((prev) => (prev === clamped ? prev : clamped))
   }
 
   const scrollToProject = (index: number) => {
@@ -856,13 +885,45 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Mobile Vertical Layout (< 768px) */}
-        <div className="flex md:hidden flex-col gap-12">
-          {visibleProjects.map((project) => {
-            return (
+        {/* Mobile Horizontal Carousel (< 768px): Shows first project cleanly, swipe horizontally for others */}
+        <div className="block md:hidden">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-1.5 overflow-x-auto projects-slider">
+              {visibleProjects.map((proj, idx) => {
+                const isActive = idx === safeMobileIndex
+                return (
+                  <button
+                    key={`m-tab-${proj.id}`}
+                    type="button"
+                    onClick={() => scrollMobileToProject(idx)}
+                    aria-label={`View project ${proj.id}: ${proj.title}`}
+                    aria-current={isActive ? "step" : undefined}
+                    className={`text-xs px-2.5 py-1 rounded-md border tabular-nums shrink-0 transition-[background-color,border-color,color] duration-150 cursor-pointer ${
+                      isActive
+                        ? "border-[#111111] bg-[#111111] text-white dark:border-white dark:bg-white dark:text-[#111111] font-medium"
+                        : "border-black/10 text-[#737373] dark:border-white/15 dark:text-white/50"
+                    }`}
+                  >
+                    {proj.id}
+                  </button>
+                )
+              })}
+            </div>
+
+            <span className="text-[11px] font-medium text-[#737373] dark:text-white/45 shrink-0 tabular-nums">
+              Swipe →
+            </span>
+          </div>
+
+          <div
+            ref={mobileSliderRef}
+            onScroll={handleMobileScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 touch-pan-x overscroll-x-contain projects-slider"
+          >
+            {visibleProjects.map((project, index) => (
               <article
                 key={`mobile-${project.id}`}
-                className="flex flex-col gap-6 pt-8 border-t border-black/[0.08] dark:border-white/15"
+                className="w-full min-w-full shrink-0 snap-start flex flex-col gap-6 pt-5 border-t border-black/[0.08] dark:border-white/15"
               >
                 <div className="relative rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
                   <Image
@@ -872,6 +933,7 @@ export default function Projects() {
                     fill
                     sizes="100vw"
                     className="object-cover"
+                    priority={index === 0}
                   />
                   <div className="relative z-20 p-5 sm:p-7">
                     <div className="relative z-30 -ml-1.5 -mb-3 inline-flex items-center gap-2 rounded-full bg-[#18191D]/95 backdrop-blur-sm border border-white/15 px-3 py-1 text-xs font-medium text-white shadow-md w-fit">
@@ -887,8 +949,8 @@ export default function Projects() {
 
                 <ProjectDetails project={project} compact />
               </article>
-            )
-          })}
+            ))}
+          </div>
         </div>
 
         {/* View More / Show Less Toggle */}
