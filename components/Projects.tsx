@@ -918,7 +918,8 @@ export default function Projects() {
           <div
             ref={mobileSliderRef}
             onScroll={handleMobileScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 touch-pan-x overscroll-x-contain projects-slider"
+            style={{ touchAction: "pan-x pan-y" }}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 overscroll-x-contain projects-slider"
           >
             {visibleProjects.map((project, index) => (
               <article
